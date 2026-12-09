@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ToolNest OT &amp; Leave Manager</title>
+<style>
+:root{--red:#e31b35;--ink:#171717;--muted:#6b6567;--line:#eadadd;--wash:#fff7f8;--green:#14804a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fafafa}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#171717;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-weight:900;font-size:18px;margin-bottom:28px}.brand a{color:#fff;text-decoration:none}.nav button{display:block;width:100%;border:0;background:none;color:#ddd;text-align:left;padding:11px 12px;border-radius:10px;margin:4px 0}.nav button.active,.nav button:hover{background:#2b2425;color:#fff}
+.main{padding:28px;max-width:1200px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{margin:0;font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(80,10,20,.06)}.card b{display:block;font-size:24px;color:var(--red)}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{margin:8px 0}.field label{display:block;font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.field textarea{min-height:80px}
+.btn{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:10px;padding:9px 14px;font-weight:700}.btn.primary{background:var(--red);color:#fff}.btn.danger{border-color:#9b1c2d;color:#9b1c2d}
+.timer{font-size:clamp(42px,8vw,72px);font-weight:900;letter-spacing:-.04em}.status{color:var(--muted)}table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #eee;text-align:left;padding:10px;font-size:14px}.tablewrap{overflow-x:auto}
+.auth{max-width:440px;margin:10vh auto}.auth h1{margin-top:0}.hidden{display:none!important}.error{color:#b42318}.success{color:var(--green)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:74px;border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff;font-size:13px}.day.ot{background:#fff0f2}.day.leave-paid{background:#edf7f1}.day.leave-unpaid{background:#fff7d6}.day.out{opacity:.35}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.nav{display:flex;overflow:auto}.nav button{width:auto;white-space:nowrap}.main{padding:18px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth card">
+<h1>ToolNest OT &amp; Leave</h1>
+<div id="authForm">
+<div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div>
+<div class="row"><button class="btn primary" id="login">Login</button><button class="btn" id="register">Create account</button></div>
+<p id="authMsg" class="error"></p>
+</div>
+</div>
+<div id="app" class="shell hidden">
+<aside class="side"><div class="brand"><a href="/">ToolNest</a></div><nav class="nav">
+<button class="active" data-panel="dashboard">Dashboard</button><button data-panel="ot">OT Tracker</button><button data-panel="leave">Leave</button><button data-panel="calendar">Calendar</button><button data-panel="reports">Reports</button><button data-panel="settings">Settings</button><button id="logout">Logout</button>
+</nav></aside>
+<main class="main">
+<div class="top"><h1>OT &amp; Leave Manager</h1><div><input id="month" type="month" aria-label="Selected month"></div></div>
+<section class="panel active" id="dashboard">
+<div class="cards" id="summaryCards"></div><h2>Monthly overview</h2><div class="card" id="insights">Loading...</div>
+</section>
+<section class="panel" id="ot">
+<div class="grid"><div class="card"><div class="timer" id="timer">00:00:00</div><p class="status" id="timerStatus">No active session</p><div class="row"><button class="btn primary" id="start">Start OT</button><button class="btn" id="pause">Pause</button><button class="btn" id="resume">Resume</button><button class="btn danger" id="stop">Stop &amp; Save</button></div></div>
+<div class="card"><h2>Manual OT entry</h2><div class="field"><label>Date</label><input id="otDate" type="date"></div><div class="row"><div class="field" style="flex:1"><label>Start time</label><input id="otStart" type="time"></div><div class="field" style="flex:1"><label>End time</label><input id="otEnd" type="time"></div></div><div class="field"><label>Hours (if no times)</label><input id="otHours" type="number" min="0" step="0.25"></div><div class="field"><label>Description</label><input id="otDesc"></div><button class="btn primary" id="addOt">Add OT</button></div></div>
+<h2>OT history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Type</th><th>Description</th><th></th></tr></thead><tbody id="otTable"></tbody></table></div>
+</section>
+<section class="panel" id="leave">
+<div class="grid"><div class="card"><h2>Add leave</h2><div class="row"><div class="field" style="flex:1"><label>Start date</label><input id="leaveStart" type="date"></div><div class="field" style="flex:1"><label>End date</label><input id="leaveEnd" type="date"></div></div><div class="field"><label>Category</label><select id="leaveCategory"></select></div><div class="row"><div class="field" style="flex:1"><label>Status</label><select id="leavePaid"><option value="1">Paid</option><option value="0">Unpaid</option></select></div><div class="field" style="flex:1"><label>Duration</label><select id="leaveDay"><option value="full">Full day</option><option value="half">Half day</option></select></div></div><div class="field"><label>Reason</label><input id="leaveReason"></div><button class="btn primary" id="addLeave">Add leave</button></div>
+<div class="card"><h2>Leave allowances</h2><p id="leaveAllowance"></p><p>Configure the allowance in Settings.</p></div></div>
+<h2>Leave history</h2><div class="tablewrap"><table><thead><tr><th>Dates</th><th>Type</th><th>Status</th><th>Duration</th><th></th></tr></thead><tbody id="leaveTable"></tbody></table></div>
+</section>
+<section class="panel" id="calendar"><h2>Month calendar</h2><div class="calendar" id="calendarGrid"></div></section>
+<section class="panel" id="reports"><div class="card"><h2>Monthly reports</h2><p>Exports include the selected month and clearly mark calculations as estimates.</p><button class="btn primary" id="csv">Download CSV</button> <button class="btn" id="pdf">Download PDF</button></div></section>
+<section class="panel" id="settings">
+<div class="card"><h2>Profile &amp; salary settings</h2><div class="grid">
+<div><div class="field"><label>Full name</label><input id="fullName"></div><div class="field"><label>Company name</label><input id="company"></div><div class="field"><label>Job role</label><input id="job"></div><div class="field"><label>Monthly salary</label><input id="salary" type="number" min="0" step="0.01"></div></div>
+<div><div class="field"><label>Working hours per day</label><input id="hours" type="number" min="0.25" step="0.25"></div><div class="field"><label>OT multiplier</label><input id="multiplier" type="number" min="0" step="0.25" value="1"></div><div class="field"><label>Paid leave allowance</label><input id="allowance" type="number" min="0" step="0.5"></div><div class="field"><label>Currency</label><input id="currency" value="INR"></div><div class="field"><label>Timezone</label><input id="timezone" value="Asia/Kolkata"></div></div>
+</div><button class="btn primary" id="saveProfile">Save settings</button></div>
+<div class="card" style="margin-top:16px"><h2>Delete account</h2><div class="field"><label>Confirm password</label><input id="deletePassword" type="password"></div><button class="btn danger" id="deleteAccount">Delete account and all records</button></div>
+</section>
+</main></div>
+<script src="/app/app.js"></script>
+</body></html>
