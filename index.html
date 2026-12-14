@@ -5,8 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1088443292194703"
      crossorigin="anonymous"></script>
-<title>ToolNest AI – A curated directory of real AI tools</title>
-<meta name="description" content="ToolNest AI is an independent directory of real AI tools with links to their official websites.">
+<title>ToolNest AI — Find and compare the right AI tool</title>
+<meta name="description" content="Tell us what you want to accomplish. ToolNest helps you discover, compare and choose AI tools with transparent, rule-based matching.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://toolnest11.netlify.app/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="ToolNest AI">
+<meta property="og:title" content="ToolNest AI — Find and compare the right AI tool">
+<meta property="og:description" content="Discover, compare and choose the right AI tool for your task.">
+<meta property="og:url" content="https://toolnest11.netlify.app/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ToolNest AI","url":"https://toolnest11.netlify.app/","description":"An independent directory and rule-based guide for discovering and comparing AI tools."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -149,6 +160,24 @@ header{box-shadow:0 1px 0 rgba(23,23,23,.06)}
 .trust span{font-size:13px;color:var(--m)}
 footer h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#ff8d9b}
 footer{border-top:4px solid var(--r)}
+/* Decision and comparison tools */
+.goal-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.goal-strip button{text-align:left;padding:16px;border:1px solid var(--bd);border-radius:16px;background:#fff;color:var(--t);font:700 15px Figtree,sans-serif;cursor:pointer}
+.goal-strip button:hover{border-color:var(--r);transform:translateY(-2px)}
+.compare-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:18px;background:#fff}
+.compare-table{width:100%;min-width:720px;border-collapse:collapse}
+.compare-table th,.compare-table td{padding:14px 16px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.compare-table th{background:var(--ws);min-width:150px}
+.compare-table tr:last-child td,.compare-table tr:last-child th{border-bottom:0}
+.compare-table td:last-child,.compare-table th:last-child{border-right:0}
+.compare-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.compare-count{font-size:14px;color:var(--m)}
+.verified-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.verified-item{border:1px solid var(--bd);border-radius:16px;padding:16px;background:#fff}
+.verified-item b{display:block;margin-bottom:4px}.verified-item span{color:var(--m);font-size:13px}
+.workspace-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:860px){.goal-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.goal-strip{grid-template-columns:1fr}}
 /* Nesty guide bot */
 .nb-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:68px;height:68px;border-radius:50%;border:2px solid var(--r);background:#fff;padding:8px;cursor:pointer;box-shadow:0 12px 30px -8px rgba(227,27,53,.55);transition:transform .2s}
 .nb-fab:hover{transform:translateY(-3px) scale(1.04)}
@@ -221,11 +250,11 @@ footer{border-top:4px solid var(--r)}
 <header>
  <div class="wrap nav">
   <a class="logo" href="#home"><span class="drop" aria-hidden="true"></span>ToolNest AI</a>
-  <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="/app">OT &amp; Leave Tracker</a><a href="#utilities">Free Tools</a><a href="#explore">Explore Tools</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+  <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#explore">Explore Tools</a><a href="#compare">Compare</a><a href="#utilities">Browser Tools</a><a href="/app">OT &amp; Leave Tracker</a><a href="#about">About</a></nav>
   <a class="btn pri" href="/app">OT &amp; Leave Tracker</a>
   <button class="btn ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
- <nav id="menu" aria-label="Mobile"><a href="#home">Home</a><a href="#utilities">Free Tools</a><a href="#explore">Explore Tools</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+ <nav id="menu" aria-label="Mobile"><a href="#home">Home</a><a href="#explore">Explore Tools</a><a href="#compare">Compare</a><a href="#utilities">Browser Tools</a><a href="/app">OT &amp; Leave Tracker</a><a href="#about">About</a></nav>
 </header>
 
 <div id="site">
@@ -258,6 +287,20 @@ footer{border-top:4px solid var(--r)}
  <div class="grid" id="pgrid"></div>
 </div></section>
 
+<section id="compare"><div class="wrap">
+ <div class="sh"><h2>Compare up to four tools</h2><p>Build a side-by-side shortlist. Missing product details are clearly marked instead of guessed.</p></div>
+ <div class="compare-picker">
+  <button class="btn pri" id="compare-selected" type="button">Compare selected tools</button>
+  <button class="btn" id="share-comparison" type="button">Share comparison</button>
+  <button class="btn" id="clear-comparison" type="button">Clear</button>
+  <span class="compare-count" id="compare-count">0 of 4 selected</span>
+ </div>
+ <div class="compare-wrap" id="comparison-output"><div class="empty"><b>Choose tools to compare</b>Use the Compare button on any tool card or open Details and add it to the comparison.</div></div>
+ <div class="workspace-tools">
+  <button class="btn" id="clear-workspace" type="button">Clear saved tools and comparisons</button>
+ </div>
+</div></section>
+
 <section id="categories"><div class="wrap">
  <div class="sh"><h2>Browse by category</h2><p>Pick a category to filter the full directory.</p></div>
  <div class="cats" id="cats"></div>
@@ -266,6 +309,16 @@ footer{border-top:4px solid var(--r)}
 <section class="red" id="find"><div class="wrap">
  <div class="sh"><h2>Find your AI tool</h2><p>What do you want to get done? Choose a goal and we’ll show the matching tools.</p></div>
  <div class="goals" id="goals"></div>
+</div></section>
+
+<section class="alt" id="free-tools"><div class="wrap">
+ <div class="sh"><h2>Tools with a stated free or freemium plan</h2><p>These labels come only from the existing directory data. Plan conditions and limits must be confirmed on the official website.</p></div>
+ <div class="grid" id="freegrid"></div>
+</div></section>
+
+<section id="verified"><div class="wrap">
+ <div class="sh"><h2>Recently link-checked tools</h2><p>These entries have an existing recorded destination check. Verification does not mean every feature or price has been independently confirmed.</p></div>
+ <div class="verified-grid" id="verifiedgrid"></div>
 </div></section>
 
 <section id="explore"><div class="wrap">
@@ -281,14 +334,15 @@ footer{border-top:4px solid var(--r)}
 </div></section>
 
 <section id="utilities"><div class="wrap">
- <div class="sh"><h2>Free online tools</h2><p>Seventeen small tools that run inside ToolNest AI, in your browser. Unlike the directory above, these are built into this site. They don’t use AI, and your text and files never leave your device.</p></div>
+ <div class="sh"><h2>Free browser tools</h2><p>Sixteen built-in utilities run in your browser; one separate external discovery tool opens on a third-party website. Built-in text and files are processed locally rather than uploaded by ToolNest.</p></div>
+ <div class="fr" id="utility-filters" role="group" aria-label="Browser tool categories" style="margin-bottom:18px"></div>
  <div class="grid" id="ugrid"></div>
 </div></section>
 
 <section class="alt" id="about"><div class="wrap">
  <div class="sh"><h2>About ToolNest AI</h2></div>
- <div class="about"><div><p>ToolNest AI is an independent, hand-curated directory. It helps you discover real AI products and sends you to each tool’s official website.</p><p>The site doesn’t run, host or integrate any of the listed tools or any AI model.</p></div>
- <div><p>ToolNest AI is not affiliated with, endorsed by or sponsored by any listed company. Names and logos belong to their owners.</p><p>Created and maintained by MouryaGowdaS. Spotted something outdated? <a href="mailto:mouryagowdas11@gmail.com?subject=ToolNest%20AI%20correction" style="color:var(--r);font-weight:700">Email a correction</a>.</p></div></div>
+ <div class="about"><div><p>ToolNest helps people discover useful AI products and access practical browser tools from one place. Its focus is simple: make it easier to identify a suitable tool for a task, understand what is known, and visit the official provider.</p><p>ToolNest does not develop or own the external AI products in the directory. Each listing links to the provider’s own website, and no product access is embedded or resold.</p></div>
+ <div><p>Information is maintained as a hand-curated directory. Product details remain subject to change, so unknown or unverified information is explicitly labelled. Editorial selections do not represent rankings or paid endorsements.</p><p>ToolNest is independent and is not affiliated with, endorsed by or sponsored by the listed companies. Names and trademarks belong to their respective owners. Corrections: <a href="mailto:mouryagowdas11@gmail.com?subject=ToolNest%20AI%20correction" style="color:var(--r);font-weight:700">mouryagowdas11@gmail.com</a>.</p></div></div>
 </div></section>
 </main>
 
@@ -354,7 +408,25 @@ var T=[
 {n:"Replit",c:"code",u:"https://replit.com/",p:"unknown",d:"A browser-based coding platform with AI assistance for building apps."},
 {n:"Hugging Face",c:"code",u:"https://huggingface.co/",p:"unknown",d:"A platform for sharing and exploring machine-learning models, datasets and apps."}
 ];
-T.forEach(function(t,i){t.id=i});
+var PR=[["all","All"],["free","Free"],["freemium","Freemium"],["paid","Paid"],["unknown","Unknown"]];
+var PL={free:"Free",freemium:"Freemium",paid:"Paid",unknown:"Check official site"};
+var CM={};CATS.forEach(function(c){CM[c.id]=c});
+T.forEach(function(t,i){
+ t.id=i;
+ t.slug=(t.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,""));
+ t.freePlan=t.p==="free"||t.p==="freemium"?PL[t.p]: "Not verified";
+ t.freeTrial="Not verified";
+ t.registration="Not verified";
+ t.freeLimitations="Not verified";
+ t.watermark="Not verified";
+ t.features="Not verified";
+ t.advantages="Not verified";
+ t.disadvantages="Not verified";
+ t.bestUse=t.d;
+ t.alternatives="Not verified";
+ t.verifiedAt=t.v?"29 Oct 2026":"Not verified";
+ t.verification=t.v?"Needs review":"Information unavailable";
+});
 var PR=[["all","All"],["free","Free"],["freemium","Freemium"],["paid","Paid"],["unknown","Unknown"]];
 var PL={free:"Free",freemium:"Freemium",paid:"Paid",unknown:"Check official site"};
 var CM={};CATS.forEach(function(c){CM[c.id]=c});
@@ -362,11 +434,16 @@ var $=function(s){return document.querySelector(s)};
 var fav={},st={q:"",cat:"all",pr:"all",sort:"feat"};
 try{fav=JSON.parse(localStorage.getItem("tn-fav2")||"{}")||{}}catch(e){fav={}}
 function save(){try{localStorage.setItem("tn-fav2",JSON.stringify(fav))}catch(e){}}
+var compare={},recent={};
+function readObject(key){try{var v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(e){return{}}}
+compare=readObject("tn-compare2");recent=readObject("tn-recent2");
+function saveCompare(){try{localStorage.setItem("tn-compare2",JSON.stringify(compare))}catch(e){}}
+function saveRecent(){try{localStorage.setItem("tn-recent2",JSON.stringify(recent))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var icon=function(id){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CM[id].i+'</svg>'};
 var heart='<svg viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>';
 function card(t,k){
- return '<article class="card pop" style="animation-delay:'+Math.min(k*45,400)+'ms"><div class="ct"><div class="ico">'+icon(t.c)+'</div><div><h3>'+esc(t.n)+'</h3><span class="tag">'+CM[t.c].n+'</span></div></div><span class="price">'+PL[t.p]+'</span><p>'+esc(t.d)+'</p><div class="row"><a class="btn pri go" href="'+t.u+'" target="_blank" rel="noopener noreferrer" aria-label="Visit official website for '+esc(t.n)+' (opens in new tab)">Visit Official Website</a><button class="btn" data-d="'+t.id+'" aria-label="Details for '+esc(t.n)+'">Details</button><button class="btn fav" data-f="'+t.id+'" aria-pressed="'+!!fav[t.id]+'" aria-label="Save '+esc(t.n)+'">'+heart+'</button></div></article>';
+ return '<article class="card pop" style="animation-delay:'+Math.min(k*45,400)+'ms"><div class="ct"><div class="ico">'+icon(t.c)+'</div><div><h3>'+esc(t.n)+'</h3><span class="tag">'+CM[t.c].n+'</span></div></div><span class="price">'+PL[t.p]+'</span><p>'+esc(t.d)+'</p><div class="row"><a class="btn pri go" href="'+t.u+'" target="_blank" rel="noopener noreferrer" aria-label="Visit official website for '+esc(t.n)+' (opens in new tab)">Visit Official Website</a><button class="btn" data-d="'+t.id+'" aria-label="Details for '+esc(t.n)+'">Details</button><button class="btn" data-cmp="'+t.id+'" aria-pressed="'+!!compare[t.id]+'" aria-label="Add '+esc(t.n)+' to comparison">'+(compare[t.id]?"Remove":"Compare")+'</button><button class="btn fav" data-f="'+t.id+'" aria-pressed="'+!!fav[t.id]+'" aria-label="Save '+esc(t.n)+'">'+heart+'</button></div></article>';
 }
 function list(){
  var q=st.q.trim().toLowerCase();
@@ -396,6 +473,10 @@ function chips(){
 }
 function statics(){
  $("#pgrid").innerHTML=T.filter(function(t){return t.pick}).map(card).join("");
+ var free=T.filter(function(t){return t.p==="free"||t.p==="freemium"});
+ $("#freegrid").innerHTML=free.length?free.slice(0,6).map(card).join(""):'<div class="empty"><b>No tools in this list</b>No free or freemium plan is currently recorded in the directory.</div>';
+ var checked=T.filter(function(t){return t.v}).sort(function(a,b){return b.n.localeCompare(a.n)});
+ $("#verifiedgrid").innerHTML=checked.map(function(t){return '<div class="verified-item"><b>'+esc(t.n)+'</b><span>Link checked: 29 Oct 2026</span></div>'}).join("");
  $("#cats").innerHTML=CATS.map(function(c){var n=T.filter(function(t){return t.c===c.id}).length;return '<button class="cc" data-go="'+c.id+'"><span class="ico">'+icon(c.id)+'</span><b>'+c.n+'</b><span>'+n+' tools</span></button>'}).join("");
  $("#goals").innerHTML=CATS.map(function(c){return '<button class="goal" data-go="'+c.id+'">'+c.g+'</button>'}).join("");
 }
@@ -412,15 +493,47 @@ $("#dx").onclick=function(){dlg.close?dlg.close():dlg.removeAttribute("open")};
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 function details(id){
  var t=T[id];
- open('<div class="ct" style="margin-bottom:14px"><div class="ico">'+icon(t.c)+'</div><div><h2 id="dt" style="font-size:28px">'+esc(t.n)+'</h2><span class="tag">'+CM[t.c].n+'</span></div></div><span class="price">'+PL[t.p]+'</span><p>'+esc(t.d)+'</p><p class="note">'+(t.v?'Destination check: this link opened successfully on 29 Oct 2026.':'Destination check: this link was supplied by the site creator and wasn’t automatically verified.')+' Features and pricing may have changed, so confirm on the official site. ToolNest AI is independent and doesn’t run this tool.</p><div class="row"><a class="btn pri" href="'+t.u+'" target="_blank" rel="noopener noreferrer">Visit Official Website</a><button class="btn" id="mf">'+(fav[id]?"Remove from saved":"Save tool")+'</button></div>');
+ recent[id]=Date.now();saveRecent();
+ open('<div class="ct" style="margin-bottom:14px"><div class="ico">'+icon(t.c)+'</div><div><h2 id="dt" style="font-size:28px">'+esc(t.n)+'</h2><span class="tag">'+CM[t.c].n+'</span></div></div><span class="price">'+PL[t.p]+'</span><p>'+esc(t.d)+'</p><p><strong>Free plan:</strong> '+esc(t.freePlan)+' · <strong>Free trial:</strong> '+esc(t.freeTrial)+'</p><p><strong>Free-plan limitations:</strong> '+esc(t.freeLimitations)+' · <strong>Watermark:</strong> '+esc(t.watermark)+'</p><p><strong>Registration:</strong> '+esc(t.registration)+' · <strong>Supported platforms:</strong> Not verified</p><p><strong>India availability:</strong> Not verified · <strong>Last verified:</strong> '+esc(t.verifiedAt)+'</p><p class="note">'+(t.v?'Destination check: this link opened successfully on 29 Oct 2026.':'Destination check: this link was supplied by the creator and wasn’t automatically verified.')+' Features and pricing may have changed, so confirm on the official site. ToolNest AI is independent and doesn’t run this tool.</p><div class="row"><a class="btn pri" href="'+t.u+'" target="_blank" rel="noopener noreferrer">Visit Official Website</a><button class="btn" id="mf">'+(fav[id]?"Remove from saved":"Save tool")+'</button><button class="btn" id="mc">'+(compare[id]?"Remove from comparison":"Add to comparison")+'</button></div>');
  $("#mf").onclick=function(){tog(id);$("#mf").textContent=fav[id]?"Remove from saved":"Save tool"};
+ $("#mc").onclick=function(){toggleCompare(id);$("#mc").textContent=compare[id]?"Remove from comparison":"Add to comparison"};
 }
 function tog(id){if(fav[id])delete fav[id];else fav[id]=1;save();refresh()}
+function toggleCompare(id){
+ if(compare[id])delete compare[id];
+ else{
+  var count=Object.keys(compare).length;
+  if(count>=4){alert("You can compare up to four tools.");return}
+  compare[id]=1;
+ }
+ saveCompare();renderComparison();refresh();
+}
+function comparisonTools(){return T.filter(function(t){return !!compare[t.id]})}
+function renderComparison(){
+ var tools=comparisonTools();
+ $("#compare-count").textContent=tools.length+" of 4 selected";
+ if(!tools.length){$("#comparison-output").innerHTML='<div class="empty"><b>Choose tools to compare</b>Use the Compare button on any tool card or open Details and add it to the comparison.</div>';return}
+ var fields=[
+  ["Tool name",function(t){return esc(t.n)}],["Category",function(t){return esc(CM[t.c].n)}],
+  ["Primary purpose",function(t){return esc(t.bestUse)}],["Free plan availability",function(t){return esc(t.freePlan)}],
+  ["Free trial",function(t){return esc(t.freeTrial)}],["Registration",function(t){return esc(t.registration)}],
+  ["Free-plan limitations",function(t){return esc(t.freeLimitations)}],["Pricing model",function(t){return esc(PL[t.p])}],
+  ["Important features",function(t){return esc(t.features)}],["Export limitations",function(t){return esc(t.freeLimitations)}],
+  ["Watermark restrictions",function(t){return esc(t.watermark)}],["Supported platforms",function(t){return "Not verified"}],
+  ["India availability",function(t){return "Not verified"}],["Last verified",function(t){return esc(t.verifiedAt)}],
+  ["Official website",function(t){return '<a class="btn pri" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">Visit site</a>'}]
+ ];
+ var html='<table class="compare-table"><thead><tr><th>Comparison field</th>'+tools.map(function(t){return '<th>'+esc(t.n)+'<br><button class="chip" data-cmp-remove="'+t.id+'" type="button">Remove</button></th>'}).join("")+'</tr></thead><tbody>';
+ html+=fields.map(function(f){return '<tr><th scope="row">'+f[0]+'</th>'+tools.map(function(t){return '<td>'+f[1](t)+'</td>'}).join("")+'</tr>'}).join("");
+ html+='</tbody></table>';$("#comparison-output").innerHTML=html;
+}
 function reset(){st={q:"",cat:"all",pr:"all",sort:"feat"};$("#q").value="";$("#hq").value="";$("#sort").value="feat";chips();renderGrid()}
 document.addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b)return;
  var d=b.dataset;
  if(d.d)details(+d.d);else if(d.f)tog(+d.f);
+ else if(d.cmp!==undefined)toggleCompare(+d.cmp);
+ else if(d.cmpRemove!==undefined){delete compare[+d.cmpRemove];saveCompare();renderComparison();refresh()}
  else if(d.c){st.cat=d.c;chips();renderGrid()}
  else if(d.p){st.pr=d.p;chips();renderGrid()}
  else if(d.go)filt(d.go);
@@ -431,12 +544,37 @@ $("#q").addEventListener("input",function(e){setQ(e.target.value)});
 $("#hq").addEventListener("input",function(e){setQ(e.target.value)});
 $("#hform").addEventListener("submit",function(e){e.preventDefault();$("#explore").scrollIntoView({behavior:"smooth"})});
 $("#sort").addEventListener("change",function(e){st.sort=e.target.value;renderGrid()});
+$("#compare-selected").onclick=function(){renderComparison();$("#compare").scrollIntoView({behavior:"smooth"})};
+$("#clear-comparison").onclick=function(){compare={};saveCompare();renderComparison();refresh()};
+$("#share-comparison").onclick=function(){
+ var ids=comparisonTools().map(function(t){return t.id});
+ if(!ids.length){alert("Select at least one tool to share.");return}
+ var u=new URL(location.href);u.hash="compare";u.searchParams.set("compare",ids.join(","));
+ history.replaceState(null,"",u);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.toString()).then(function(){alert("Comparison link copied.")},function(){prompt("Copy this comparison link:",u.toString())});
+ else prompt("Copy this comparison link:",u.toString());
+};
+$("#clear-workspace").onclick=function(){
+ if(!confirm("Clear saved tools, recent visits and saved comparisons on this browser?"))return;
+ ["tn-fav2","tn-compare2","tn-recent2"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})
+ fav={};compare={};recent={};chips();renderGrid();statics();renderComparison();
+};
+(function loadSharedComparison(){
+ var ids=(new URL(location.href)).searchParams.get("compare");
+ if(!ids)return;
+ ids.split(",").slice(0,4).forEach(function(id){var n=Number(id);if(T[n])compare[n]=1});
+ saveCompare();
+})();
+renderComparison();
 // Mobile menu
 var bg=$("#burger"),mn=$("#menu");
 function menu(o){mn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")}
 bg.onclick=function(){menu(!mn.classList.contains("open"))};
 mn.addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLower&&e.key.toLowerCase()==="k"){e.preventDefault();$("#explore").scrollIntoView({behavior:"smooth"});$("#q").focus()}
+});
 // Particles
 if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
  var p=$("#parts"),h="";
@@ -458,12 +596,30 @@ var UI=[
 ["imgconv","Image Compressor & Converter","Shrink images or convert them between JPG, PNG and WebP.","M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"],
 ["qr","QR Code Generator","Turn a link or text into a QR code you can download as a PNG.","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"],
 ["txt2pdf","Text to PDF","Turn plain text into a simple, paginated A4 PDF.","M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"],
-["lorem","Lorem Ipsum Generator","Generate placeholder paragraphs for layouts and mock-ups.","M4 6h16M4 10h16M4 14h10M4 18h13"],
+["lorem","Lorem Ipsum Generator","Generate placeholder paragraphs and copy the result for layouts and mock-ups.","M4 6h16M4 10h16M4 14h10M4 18h13"],
 ["unit","Unit Converter","Convert length, weight, temperature, volume and speed.","M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"],
 ["url","URL Encoder / Decoder","Encode or decode text for use in web addresses.","M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"],
-["ts","Timestamp Converter","Convert Unix timestamps to dates and dates back to timestamps.","M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"]
+["ts","Timestamp Converter","Convert Unix timestamps to dates and dates back to timestamps.","M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"],
+["lyrics","Find Song Lyrics","Open a third-party lyrics search service for the song you are looking for.","M4 16V6l12-3v13M4 16c0 2 2 3 4 3s4-1 4-3-2-3-4-3-4 1-4 3zM16 16c0 2 2 3 4 3s4-1 4-3-2-3-4-3-4 1-4 3z"]
 ];
-$("#ugrid").innerHTML=UI.map(function(u){return '<article class="card"><div class="ct"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+u[3]+'"/></svg></div><div><h3>'+u[1]+'</h3><span class="tag">Built-in tool</span></div></div><p>'+u[2]+'</p><div class="row"><button class="btn pri go" data-u="'+u[0]+'">Open tool</button></div></article>'}).join("");
+var utilityCategories={
+ case:"Text Tools",count:"Text Tools",clean:"Text Tools",
+ json:"Developer Tools",b64:"Developer Tools",url:"Developer Tools",ts:"Developer Tools",
+ pass:"Productivity Tools",qr:"Productivity Tools",unit:"Productivity Tools",
+ img2pdf:"PDF Tools",merge:"PDF Tools",pdf2word:"PDF Tools",split:"PDF Tools",txt2pdf:"PDF Tools",
+ imgconv:"Image Tools",lorem:"Text Tools",lyrics:"External Discovery"
+};
+function renderUtilityGrid(category){
+ var list=UI.filter(function(u){return category==="All Tools"||utilityCategories[u[0]]===category});
+ $("#ugrid").innerHTML=list.map(function(u){
+  var external=u[0]==="lyrics";
+  return '<article class="card"><div class="ct"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+u[3]+'"/></svg></div><div><h3>'+u[1]+'</h3><span class="tag">'+(external?"External discovery tool":"Built-in tool")+'</span></div></div><p>'+u[2]+'</p><div class="row">'+(external?'<a class="btn pri go" href="https://genius.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Genius lyrics search in a new tab">Open external tool</a>':'<button class="btn pri go" data-u="'+u[0]+'">Open tool</button>')+'</div></article>';
+ }).join("");
+}
+var utilityFilterNames=["All Tools","Text Tools","Developer Tools","PDF Tools","Image Tools","Productivity Tools","External Discovery"];
+$("#utility-filters").innerHTML=utilityFilterNames.map(function(name,i){return '<button class="chip" data-utility-filter="'+name+'" aria-pressed="'+(i===0)+'">'+name+'</button>'}).join("");
+$("#utility-filters").addEventListener("click",function(e){var b=e.target.closest("[data-utility-filter]");if(!b)return;$("#utility-filters").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");renderUtilityGrid(b.dataset.utilityFilter)});
+renderUtilityGrid("All Tools");
 var UT={},ST='<p class="note st" role="status"></p>',TA='<textarea class="tin ta" aria-label="Text" placeholder="Paste or type text here"></textarea>';
 function say(r,m,bad){var s=r.querySelector(".st");s.className="note st "+(bad?"er":"ok");s.textContent=m}
 function cp(r,t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){say(r,"Copied.")},function(){say(r,"Copy was blocked here. Select the text and copy it manually.",1)});else say(r,"Copy isn’t available here. Select the text and copy it manually.",1)}
@@ -473,9 +629,9 @@ async function dl(name,blob){
 }
 function btns(a){return a.map(function(x){return '<button class="chip" data-k="'+x[0]+'">'+x[1]+'</button>'}).join("")}
 function simple(r,a,F){
- r.innerHTML=TA+'<div class="row">'+btns(a)+'<button class="btn" data-k="copy">Copy result</button></div>'+ST;
+ r.innerHTML=TA+'<div class="row">'+btns(a)+'<button class="btn" data-k="copy">Copy result</button><button class="btn" data-k="clear">Clear</button></div>'+ST;
  var ta=r.querySelector("textarea");
- r.onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=b.dataset.k;if(k==="copy")return cp(r,ta.value);try{ta.value=F[k](ta.value);say(r,"Done.")}catch(x){say(r,x.message,1)}};
+ r.onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=b.dataset.k;if(k==="copy")return cp(r,ta.value);if(k==="clear"){ta.value="";ta.focus();say(r,"Cleared.");return}try{ta.value=F[k](ta.value);say(r,"Done.")}catch(x){say(r,x.message,1)}};
 }
 UT.case=function(r){
  var w=function(s){return s.match(/[A-Za-z0-9]+/g)||[]};
@@ -495,11 +651,13 @@ UT.count=function(r){
 };
 UT.clean=function(r){
  var L=function(s){return s.split("\n")};
- simple(r,[["trim","Trim extra spaces"],["blank","Remove blank lines"],["dupe","Remove duplicate lines"],["sort","Sort lines A–Z"]],{
+ simple(r,[["trim","Trim extra spaces"],["blank","Remove blank lines"],["dupe","Remove duplicate lines"],["sort","Sort lines A–Z"],["reverse","Reverse line order"],["lorem","Insert Lorem Ipsum"]],{
   trim:function(s){return L(s).map(function(l){return l.replace(/[ \t]+/g," ").trim()}).join("\n")},
   blank:function(s){return L(s).filter(function(l){return l.trim()}).join("\n")},
   dupe:function(s){var seen={};return L(s).filter(function(l){if(seen[l])return false;seen[l]=1;return true}).join("\n")},
-  sort:function(s){return L(s).sort(function(a,b){return a.localeCompare(b)}).join("\n")}});
+  sort:function(s){return L(s).sort(function(a,b){return a.localeCompare(b)}).join("\n")},
+  reverse:function(s){return L(s).reverse().join("\n")},
+  lorem:function(){return "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."}});
 };
 UT.json=function(r){
  simple(r,[["fmt","Format"],["min","Minify"]],{
@@ -512,18 +670,19 @@ UT.b64=function(r){
   dec:function(s){try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),function(c){return c.charCodeAt(0)}))}catch(e){throw new Error("That isn’t valid Base64.")}}});
 };
 UT.pass=function(r){
- r.innerHTML='<div class="row"><label>Length <input class="tin" id="pl" type="number" min="8" max="64" value="16" style="width:80px;flex:none;min-width:0"></label><label><input type="checkbox" data-s="ABCDEFGHIJKLMNOPQRSTUVWXYZ" checked> A–Z</label><label><input type="checkbox" data-s="abcdefghijklmnopqrstuvwxyz" checked> a–z</label><label><input type="checkbox" data-s="0123456789" checked> 0–9</label><label><input type="checkbox" data-s="!@#$%^&*()-_=+?" checked> Symbols</label></div><div class="row"><input class="tin" id="po" readonly aria-label="Generated password"><button class="btn pri" id="pg">Generate</button><button class="btn" id="pc">Copy</button></div>'+ST;
+  r.innerHTML='<div class="row"><label>Length <input class="tin" id="pl" type="number" min="8" max="128" value="16" style="width:80px;flex:none;min-width:0"></label><label><input type="checkbox" data-s="ABCDEFGHIJKLMNOPQRSTUVWXYZ" checked> A–Z</label><label><input type="checkbox" data-s="abcdefghijklmnopqrstuvwxyz" checked> a–z</label><label><input type="checkbox" data-s="0123456789" checked> 0–9</label><label><input type="checkbox" data-s="!@#$%^&*()-_=+?" checked> Symbols</label><label><input type="checkbox" id="pam" checked> Exclude ambiguous characters</label></div><div class="row"><input class="tin" id="po" readonly aria-label="Generated password"><button class="btn pri" id="pg">Generate</button><button class="btn" id="pc">Copy</button><button class="btn" id="px">Clear</button></div><p class="note" id="ps">Strength: not generated</p>'+ST;
  var o=r.querySelector("#po");
  r.querySelector("#pg").onclick=function(){
-  var cs="";r.querySelectorAll("[data-s]").forEach(function(c){if(c.checked)cs+=c.dataset.s});
-  var len=Math.min(64,Math.max(8,+r.querySelector("#pl").value||16));
+   var cs="";r.querySelectorAll("[data-s]").forEach(function(c){if(c.checked){var set=c.dataset.s;if(r.querySelector("#pam").checked)set=set.replace(/[Il1Oo0]/g,"");cs+=set}});
+   var len=Math.min(128,Math.max(8,+r.querySelector("#pl").value||16));
   if(!cs)return say(r,"Choose at least one character type.",1);
   if(!window.crypto||!crypto.getRandomValues)return say(r,"Secure random numbers aren’t available in this browser.",1);
   var n=cs.length,lim=Math.floor(4294967296/n)*n,p="";
   while(p.length<len){var a=new Uint32Array(len);crypto.getRandomValues(a);for(var j=0;j<len&&p.length<len;j++)if(a[j]<lim)p+=cs[a[j]%n]}
-  o.value=p;say(r,"Generated. Nothing is stored or sent anywhere.");
+   o.value=p;var types=(/[A-Z]/.test(p)?1:0)+(/[a-z]/.test(p)?1:0)+(/[0-9]/.test(p)?1:0)+(/[^A-Za-z0-9]/.test(p)?1:0);var strength=len>=16&&types>=3?"Strong":len>=12&&types>=2?"Good":"Basic";r.querySelector("#ps").textContent="Strength: "+strength;say(r,"Generated securely in your browser. Nothing is stored or sent.");
  };
  r.querySelector("#pc").onclick=function(){if(o.value)cp(r,o.value);else say(r,"Generate a password first.",1)};
+  r.querySelector("#px").onclick=function(){o.value="";r.querySelector("#ps").textContent="Strength: not generated";say(r,"Cleared.")};
 };
 function fileTool(r,accept,multi,label,note,run){
  r.innerHTML='<p><input type="file" id="fi" accept="'+accept+'"'+(multi?' multiple':'')+' aria-label="Choose files"></p><ol id="fl" class="note"></ol><div class="row"><button class="btn pri" id="go">'+label+'</button></div><p class="note">'+note+'</p>'+ST;
@@ -699,6 +858,15 @@ UT.ts=function(r){
  t1.oninput=a;t2.oninput=b;
  r.querySelector("#nw").onclick=function(){var n=new Date();t1.value=Math.floor(n.getTime()/1000);var p=function(x){return String(x).padStart(2,"0")};t2.value=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())+"T"+p(n.getHours())+":"+p(n.getMinutes());a();b()};
 };
+// Open the first browser utility when a visitor first loads the site.
+setTimeout(function(){
+ var h=location.hash.slice(1);
+ if(h==="privacy"||h==="terms"||h==="explore"||h==="compare"||h==="about"||h==="categories")return;
+ dlg.classList.add("wide");
+ open('<h2 id="dt" style="font-size:26px;margin:0 0 6px">Case Converter</h2><p class="note">Runs in your browser. Nothing you enter or choose is uploaded.</p><div id="ut"></div>');
+ UT.case($("#ut"));
+ $("#utilities").scrollIntoView({block:"start"});
+},600);
 // Nesty: rule-based guide bot (no AI model, no network)
 var BOT='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14V9" stroke="#E31B35" stroke-width="3" stroke-linecap="round"/><circle class="nb-ant" cx="32" cy="6" r="4.500" fill="#FF304F"/><rect x="3" y="26" width="7" height="13" rx="3.500" fill="#FF304F"/><rect x="54" y="26" width="7" height="13" rx="3.500" fill="#FF304F"/><rect x="8" y="14" width="48" height="40" rx="17" fill="#E31B35"/><rect x="13" y="20" width="38" height="28" rx="12" fill="#fff"/><ellipse class="nb-eye" cx="24" cy="32" rx="3.500" ry="4.500" fill="#171717"/><ellipse class="nb-eye" cx="40" cy="32" rx="3.500" ry="4.500" fill="#171717"/><circle cx="19" cy="40" r="3" fill="#FFB3BD"/><circle cx="45" cy="40" r="3" fill="#FFB3BD"/><path d="M27 40q5 5 10 0" stroke="#E31B35" stroke-width="2.500" stroke-linecap="round" fill="none"/><rect class="nb-f nb-f1" x="17" y="55" width="12" height="7" rx="3.500" fill="#FF304F"/><rect class="nb-f nb-f2" x="35" y="55" width="12" height="7" rx="3.500" fill="#FF304F"/></svg>';
 $("#nba").innerHTML=BOT;
@@ -860,10 +1028,10 @@ nbw.onclick=function(){
 };
 // Legal pages
 var LEG={
-privacy:["Privacy Policy","Last updated: 29 October 2026",
- '<h2>Who we are</h2><p>ToolNest AI is an independent directory of AI tools created by MouryaGowdaS. You can reach the creator at <a href="mailto:mouryagowdas11@gmail.com">mouryagowdas11@gmail.com</a>.</p><h2>What this site collects</h2><p>The website has no accounts, no forms that send data and no analytics scripts of its own. We don’t ask for or store personal information on any server.</p><h2>Free online tools</h2><p>The text and files you use in the built-in tools (case converter, PDF tools and others) are processed in your browser on your own device. They are not uploaded to or stored by ToolNest AI. The PDF and QR tools load open-source libraries from cdnjs, which receives a request from your browser.</p><h2>Saved tools</h2><p>If you tap the heart on a tool, your choice is saved in your browser’s local storage on your own device. It is never sent to us. You can remove it by clearing site data in your browser. If your browser blocks local storage, the site still works but won’t remember your saved tools.</p><h2>Hosting and fonts</h2><p>The site is served by a static hosting provider, which may keep standard server logs such as IP addresses. Page fonts are loaded from Google Fonts, which receives a request from your browser. These providers have their own privacy policies.</p><h2>External links</h2><p>Each tool card links to a third-party website. Once you leave ToolNest AI, that website’s own privacy policy and terms apply. We aren’t responsible for their content or practices.</p><h2>Contact</h2><p>Questions about this policy can be sent to the email address above. If the site’s hosting or features change, this policy will be updated.</p>'],
-terms:["Terms of Use","Last updated: 29 October 2026",
- '<h2>Independent directory</h2><p>ToolNest AI is an independent directory. It is not affiliated with, endorsed by or sponsored by any of the products or companies listed. All names and trademarks belong to their respective owners.</p><h2>No AI services provided</h2><p>This website does not run, host, resell or integrate any listed tool or AI model. It only describes tools and links to their official websites.</p><h2>Built-in utilities</h2><p>The free online tools are provided as is. Check the results before relying on them, especially converted files: PDF to Word extracts plain text only and doesn’t keep layout, images or tables, and scanned PDFs without a text layer won’t produce text. Generated passwords are random, but you are responsible for storing them safely.</p><h2>Information may change</h2><p>Descriptions are short summaries written for convenience. Features, availability, regional access and pricing change often. Always confirm details on the official website before you sign up or pay. Editor’s Picks are hand-selected and are not rankings, reviews or recommendations of quality.</p><h2>Use of third-party tools</h2><p>Your use of any listed tool is governed by that provider’s own terms and policies, not by ToolNest AI.</p><h2>No warranty</h2><p>The site is provided as is, without warranties of any kind. To the extent permitted by law, the creator isn’t liable for losses resulting from your use of the site or of linked services.</p><h2>Corrections</h2><p>If you find an error or a broken link, please email <a href="mailto:mouryagowdas11@gmail.com">mouryagowdas11@gmail.com</a>.</p>']
+privacy:["Privacy Policy","Last updated: 14 December 2026",
+ '<h2>What ToolNest collects</h2><p>ToolNest AI does not require an account for the directory or browser tools. It does not ask for personal information through its homepage forms. The static-hosting provider may receive standard server information such as IP address and request metadata; Google Fonts and third-party library hosts also receive requests from your browser.</p><h2>Advertising and cookies</h2><p>This page loads Google AdSense using publisher ID <strong>ca-pub-1088443292194703</strong>. Google and its partners may use cookies or similar technologies to show and measure advertising, subject to Google’s policies and your browser choices.</p><h2>Browser tool processing</h2><p>Text, password and conversion operations run in the browser. PDF and image operations also run locally when supported by the loaded libraries. ToolNest does not claim server-side processing or permanent server storage for these operations. Third-party CDNs are requested to load open-source libraries and may receive standard network information.</p><h2>Saved preferences</h2><p>Favourites, comparisons and recent selections may be stored in browser localStorage under ToolNest keys. This is not cloud synchronization. Clear the preferences from the Comparison workspace or clear your browser’s site data to remove it.</p><h2>External links</h2><p>The listed AI products and the Find Song Lyrics destination have separate websites and privacy policies. Visiting or using them sends information according to that provider’s practices, not ToolNest’s.</p><h2>OT and Leave Tracker</h2><p>The separate <a href="/app">OT and Leave Tracker</a> is an account-based Express application that stores account, profile and work records in its server database. It uses a session cookie and may send account security notifications if SMTP is configured.</p><h2>Choices, retention and contact</h2><p>You can disable cookies in browser settings, block third-party resources, clear localStorage and choose not to create an OT account. Data stored by browser tools is not knowingly retained by ToolNest; account data remains until you delete the account or the host operator removes it. Questions or correction requests: <a href="mailto:mouryagowdas11@gmail.com">mouryagowdas11@gmail.com</a>.</p><h2>Policy changes</h2><p>This policy describes current implementation only. It may be updated when advertising, hosting or features change.</p>'],
+terms:["Terms of Use","Last updated: 14 December 2026",
+ '<h2>Acceptable use</h2><p>You may use ToolNest to discover tools and run the browser utilities lawfully. Do not abuse the site, attempt unauthorized access, upload malicious files or use the tools to violate another party’s rights.</p><h2>Editorial independence</h2><p>ToolNest AI is an independent directory. It is not affiliated with or endorsed by the third-party products listed. Names and trademarks belong to their owners. Editor’s Picks are editorial selections, not rankings or guarantees.</p><h2>Information accuracy</h2><p>Features, pricing, registration requirements and availability change frequently. Where data is unverified or unknown, ToolNest identifies it instead of guessing. Confirm important details on the official website before signing up or paying.</p><h2>Browser utilities</h2><p>The built-in tools are provided for convenience and should be checked before use in important workflows. PDF text extraction may omit layout, images or tables; scanned PDFs may contain no extractable text; image tools depend on browser and format support.</p><h2>Third-party services</h2><p>AI products, external libraries and the Find Song Lyrics destination operate under their own terms and availability. ToolNest does not control or warrant those services.</p><h2>User responsibility</h2><p>You are responsible for content you enter, files you process and downloads you create. Passwords are generated locally but their use and storage remain your responsibility.</p><h2>Availability and liability</h2><p>The site may change or become unavailable. To the extent permitted by law, ToolNest provides the directory and browser tools as available without promises of uninterrupted service or fitness for a particular purpose. Liability for resulting loss is limited to the maximum allowed by applicable law.</p><h2>Corrections and contact</h2><p>Report outdated information or broken links to <a href="mailto:mouryagowdas11@gmail.com">mouryagowdas11@gmail.com</a>.</p>']
 };
 function route(){
  var h=location.hash.slice(1),L=LEG[h];
@@ -877,6 +1045,11 @@ document.addEventListener("click",function(e){
  dlg.classList.add("wide");
  open('<h2 id="dt" style="font-size:26px;margin:0 0 4px">'+L[0]+'</h2><p class="note">'+L[1]+'</p>'+L[2]);
 });
+window.addEventListener("hashchange",route);
+route();
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
+}
 })();
 </script>
 </body>

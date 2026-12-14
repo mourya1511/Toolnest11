@@ -1,0 +1,9 @@
+{
+  "name": "ToolNest AI",
+  "short_name": "ToolNest",
+  "description": "Discover AI tools and use practical browser utilities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7f8",
+  "theme_color": "#e31b35"
+}
