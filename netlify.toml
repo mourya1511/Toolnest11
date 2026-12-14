@@ -1,5 +1,6 @@
 [build]
 publish = "."
+command = "node scripts/generate-supabase-config.js"
 
 [build.environment]
 NODE_VERSION = "20"

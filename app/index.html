@@ -1,63 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>ToolNest OT &amp; Leave Manager</title>
+<title>ToolNest OT &amp; Leave — Account</title>
 <style>
 :root{--red:#e31b35;--ink:#171717;--muted:#6b6567;--line:#eadadd;--wash:#fff7f8;--green:#14804a}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fafafa}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
-.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#171717;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
-.brand{font-weight:900;font-size:18px;margin-bottom:28px}.brand a{color:#fff;text-decoration:none}.nav button{display:block;width:100%;border:0;background:none;color:#ddd;text-align:left;padding:11px 12px;border-radius:10px;margin:4px 0}.nav button.active,.nav button:hover{background:#2b2425;color:#fff}
-.main{padding:28px;max-width:1200px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{margin:0;font-size:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(80,10,20,.06)}.card b{display:block;font-size:24px;color:var(--red)}
-.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{margin:8px 0}.field label{display:block;font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.field textarea{min-height:80px}
-.btn{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:10px;padding:9px 14px;font-weight:700}.btn.primary{background:var(--red);color:#fff}.btn.danger{border-color:#9b1c2d;color:#9b1c2d}
-.timer{font-size:clamp(42px,8vw,72px);font-weight:900;letter-spacing:-.04em}.status{color:var(--muted)}table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #eee;text-align:left;padding:10px;font-size:14px}.tablewrap{overflow-x:auto}
-.auth{max-width:440px;margin:10vh auto}.auth h1{margin-top:0}.hidden{display:none!important}.error{color:#b42318}.success{color:var(--green)}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:74px;border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff;font-size:13px}.day.ot{background:#fff0f2}.day.leave-paid{background:#edf7f1}.day.leave-unpaid{background:#fff7d6}.day.out{opacity:.35}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 85% 15%,#ffe5ea,transparent 40%),#fff}
+.auth-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 60px rgba(80,10,20,.12)}
+.brand{font-size:22px;font-weight:900;color:var(--red)}h1,h2,h3{margin-top:0}.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#171717;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}.side a{color:#fff;text-decoration:none}.nav button{display:block;width:100%;border:0;background:none;color:#ddd;text-align:left;padding:11px 12px;border-radius:10px;margin:4px 0}.nav button.active,.nav button:hover{background:#2b2425;color:#fff}.main{padding:28px;max-width:1200px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(80,10,20,.06)}.card b{display:block;font-size:24px;color:var(--red)}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{margin:8px 0}.field label{display:block;font-weight:700;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.field textarea{min-height:80px}
+.btn{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:10px;padding:9px 14px;font-weight:700}.btn.primary{background:var(--red);color:#fff}.btn.danger{border-color:#9b1c2d;color:#9b1c2d}.btn:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}.error,.status-error{color:#b42318}.success,.status-success{color:var(--green)}.note{color:var(--muted)}table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #eee;text-align:left;padding:10px;font-size:14px}.tablewrap{overflow-x:auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px}.tabs button.active{background:var(--red);color:#fff;border-color:var(--red)}
 @media(max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.nav{display:flex;overflow:auto}.nav button{width:auto;white-space:nowrap}.main{padding:18px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
 </style>
 </head>
 <body>
-<div id="auth" class="auth card">
-<h1>ToolNest OT &amp; Leave</h1>
-<div id="authForm">
-<div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div>
-<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div>
-<div class="row"><button class="btn primary" id="login">Login</button><button class="btn" id="register">Create account</button></div>
-<p id="authMsg" class="error"></p>
+<section id="auth" class="auth">
+<div class="auth-card">
+<div class="brand">ToolNest OT &amp; Leave</div>
+<div class="tabs"><button class="active" data-auth-tab="login">Login</button><button data-auth-tab="signup">Create account</button><button data-auth-tab="forgot">Forgot password</button></div>
+<form id="authForm">
+<div id="signupName" class="field hidden"><label for="fullNameAuth">Full name</label><input id="fullNameAuth" autocomplete="name" maxlength="100"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+<div id="passwordFields">
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required></div>
+<div id="confirmField" class="field hidden"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></div>
 </div>
+<button class="btn primary" id="authSubmit" type="submit">Login</button>
+</form>
+<p id="authMsg" role="alert" aria-live="polite"></p>
+<p class="note" id="configMsg"></p>
 </div>
+</section>
 <div id="app" class="shell hidden">
 <aside class="side"><div class="brand"><a href="/">ToolNest</a></div><nav class="nav">
-<button class="active" data-panel="dashboard">Dashboard</button><button data-panel="ot">OT Tracker</button><button data-panel="leave">Leave</button><button data-panel="calendar">Calendar</button><button data-panel="reports">Reports</button><button data-panel="settings">Settings</button><button id="logout">Logout</button>
+<button class="active" data-panel="dashboard">Dashboard</button>
+<button data-panel="ot">Overtime</button><button data-panel="leave">Leave</button>
+<button data-panel="settings">Settings</button><button data-panel="devices">Devices</button>
+<button data-panel="account">Account</button><button id="logout">Logout</button>
 </nav></aside>
 <main class="main">
-<div class="top"><h1>OT &amp; Leave Manager</h1><div><input id="month" type="month" aria-label="Selected month"></div></div>
-<section class="panel active" id="dashboard">
-<div class="cards" id="summaryCards"></div><h2>Monthly overview</h2><div class="card" id="insights">Loading...</div>
-</section>
-<section class="panel" id="ot">
-<div class="grid"><div class="card"><div class="timer" id="timer">00:00:00</div><p class="status" id="timerStatus">No active session</p><div class="row"><button class="btn primary" id="start">Start OT</button><button class="btn" id="pause">Pause</button><button class="btn" id="resume">Resume</button><button class="btn danger" id="stop">Stop &amp; Save</button></div></div>
-<div class="card"><h2>Manual OT entry</h2><div class="field"><label>Date</label><input id="otDate" type="date"></div><div class="row"><div class="field" style="flex:1"><label>Start time</label><input id="otStart" type="time"></div><div class="field" style="flex:1"><label>End time</label><input id="otEnd" type="time"></div></div><div class="field"><label>Hours (if no times)</label><input id="otHours" type="number" min="0" step="0.25"></div><div class="field"><label>Description</label><input id="otDesc"></div><button class="btn primary" id="addOt">Add OT</button></div></div>
-<h2>OT history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Type</th><th>Description</th><th></th></tr></thead><tbody id="otTable"></tbody></table></div>
-</section>
-<section class="panel" id="leave">
-<div class="grid"><div class="card"><h2>Add leave</h2><div class="row"><div class="field" style="flex:1"><label>Start date</label><input id="leaveStart" type="date"></div><div class="field" style="flex:1"><label>End date</label><input id="leaveEnd" type="date"></div></div><div class="field"><label>Category</label><select id="leaveCategory"></select></div><div class="row"><div class="field" style="flex:1"><label>Status</label><select id="leavePaid"><option value="1">Paid</option><option value="0">Unpaid</option></select></div><div class="field" style="flex:1"><label>Duration</label><select id="leaveDay"><option value="full">Full day</option><option value="half">Half day</option></select></div></div><div class="field"><label>Reason</label><input id="leaveReason"></div><button class="btn primary" id="addLeave">Add leave</button></div>
-<div class="card"><h2>Leave allowances</h2><p id="leaveAllowance"></p><p>Configure the allowance in Settings.</p></div></div>
-<h2>Leave history</h2><div class="tablewrap"><table><thead><tr><th>Dates</th><th>Type</th><th>Status</th><th>Duration</th><th></th></tr></thead><tbody id="leaveTable"></tbody></table></div>
-</section>
-<section class="panel" id="calendar"><h2>Month calendar</h2><div class="calendar" id="calendarGrid"></div></section>
-<section class="panel" id="reports"><div class="card"><h2>Monthly reports</h2><p>Exports include the selected month and clearly mark calculations as estimates.</p><button class="btn primary" id="csv">Download CSV</button> <button class="btn" id="pdf">Download PDF</button></div></section>
-<section class="panel" id="settings">
-<div class="card"><h2>Profile &amp; salary settings</h2><div class="grid">
-<div><div class="field"><label>Full name</label><input id="fullName"></div><div class="field"><label>Company name</label><input id="company"></div><div class="field"><label>Job role</label><input id="job"></div><div class="field"><label>Monthly salary</label><input id="salary" type="number" min="0" step="0.01"></div></div>
-<div><div class="field"><label>Working hours per day</label><input id="hours" type="number" min="0.25" step="0.25"></div><div class="field"><label>OT multiplier</label><input id="multiplier" type="number" min="0" step="0.25" value="1"></div><div class="field"><label>Paid leave allowance</label><input id="allowance" type="number" min="0" step="0.5"></div><div class="field"><label>Currency</label><input id="currency" value="INR"></div><div class="field"><label>Timezone</label><input id="timezone" value="Asia/Kolkata"></div></div>
-</div><button class="btn primary" id="saveProfile">Save settings</button></div>
-<div class="card" style="margin-top:16px"><h2>Delete account</h2><div class="field"><label>Confirm password</label><input id="deletePassword" type="password"></div><button class="btn danger" id="deleteAccount">Delete account and all records</button></div>
-</section>
+<div class="top"><h1 id="pageTitle">Dashboard</h1><span id="connectionStatus" class="note">Cloud status: checking</span></div>
+<section class="panel active" id="dashboard"><div class="cards" id="summaryCards"></div><div class="card"><h2>Recent activity</h2><div class="tablewrap"><table><thead><tr><th>Time</th><th>Event</th><th>Description</th></tr></thead><tbody id="activityTable"></tbody></table></div></div></section>
+<section class="panel" id="ot"><div class="grid"><div class="card"><h2>Add overtime</h2><div class="field"><label for="otDate">Work date</label><input id="otDate" type="date"></div><div class="row"><div class="field" style="flex:1"><label for="otStart">Start time</label><input id="otStart" type="time"></div><div class="field" style="flex:1"><label for="otEnd">End time</label><input id="otEnd" type="time"></div></div><div class="field"><label for="otHours">OT hours</label><input id="otHours" type="number" min="0" max="24" step="0.25"></div><div class="field"><label for="otDesc">Description</label><input id="otDesc" maxlength="150"></div><button class="btn primary" id="addOt">Save overtime</button></div><div class="card"><h2>Monthly estimate</h2><p id="otSummary">Configure employment settings to calculate earnings.</p></div></div><h2>Overtime history</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Amount</th><th>Description</th><th></th></tr></thead><tbody id="otTable"></tbody></table></div></section>
+<section class="panel" id="leave"><div class="grid"><div class="card"><h2>Add leave</h2><div class="field"><label for="leaveType">Leave type</label><select id="leaveType"><option>Casual leave</option><option>Sick leave</option><option>Earned leave</option><option>Unpaid leave</option><option>Custom leave</option></select></div><div class="row"><div class="field" style="flex:1"><label for="leaveStart">Start date</label><input id="leaveStart" type="date"></div><div class="field" style="flex:1"><label for="leaveEnd">End date</label><input id="leaveEnd" type="date"></div></div><div class="field"><label for="leavePaid">Paid or unpaid</label><select id="leavePaid"><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></div><div class="field"><label for="leaveReason">Reason</label><input id="leaveReason" maxlength="150"></div><button class="btn primary" id="addLeave">Save leave</button></div><div class="card"><h2>Leave summary</h2><p id="leaveSummary"></p></div></div><h2>Leave history</h2><div class="tablewrap"><table><thead><tr><th>Dates</th><th>Type</th><th>Days</th><th>Status</th><th></th></tr></thead><tbody id="leaveTable"></tbody></table></div></section>
+<section class="panel" id="settings"><div class="card"><h2>Profile and employment</h2><div class="grid"><div><div class="field"><label for="fullName">Full name</label><input id="fullName" maxlength="100"></div><div class="field"><label for="companyName">Company name</label><input id="companyName" maxlength="150"></div><div class="field"><label for="salary">Monthly salary</label><input id="salary" type="number" min="0" step="0.01"></div><div class="field"><label for="currency">Currency</label><input id="currency" maxlength="10"></div></div><div><div class="field"><label for="workingDays">Monthly working days</label><input id="workingDays" type="number" min="1" step="0.5"></div><div class="field"><label for="workingHours">Daily working hours</label><input id="workingHours" type="number" min="0.25" step="0.25"></div><div class="field"><label for="otMultiplier">OT multiplier</label><input id="otMultiplier" type="number" min="0" step="0.25"></div><div class="field"><label for="leaveEntitlement">Paid leave entitlement</label><input id="leaveEntitlement" type="number" min="0" step="0.5"></div><div class="field"><label for="timezone">Timezone</label><input id="timezone" maxlength="50"></div></div></div><button class="btn primary" id="saveSettings">Save settings</button></div></section>
+<section class="panel" id="devices"><div class="card"><h2>Registered devices</h2><p class="note">Device identification is approximate and changes if browser data is cleared or private browsing is used.</p><div class="tablewrap"><table><thead><tr><th>Device</th><th>Browser</th><th>System</th><th>Last login</th><th></th></tr></thead><tbody id="deviceTable"></tbody></table></div><button class="btn" id="revokeSessions">Sign out other sessions</button></div></section>
+<section class="panel" id="account"><div class="card"><h2>Security and notifications</h2><div class="grid"><div><h3>Email and password</h3><div class="field"><label for="newEmail">New email address</label><input id="newEmail" type="email"></div><button class="btn" id="changeEmail">Change email</button><div class="field" style="margin-top:18px"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"></div><button class="btn" id="changePassword">Change password</button></div><div><h3>Notification preferences</h3><label><input id="emailNotifications" type="checkbox"> Email notifications</label><br><label><input id="deviceAlerts" type="checkbox"> New-device alerts</label><br><label><input id="otAlerts" type="checkbox"> OT notifications</label><br><label><input id="leaveAlerts" type="checkbox"> Leave notifications</label><br><label><input id="profileAlerts" type="checkbox"> Profile notifications</label><br><label><input id="smsAlerts" type="checkbox" disabled> SMS notifications</label><div class="field"><label for="smsPhone">Phone number</label><input id="smsPhone" type="tel" autocomplete="tel" disabled></div><p class="note">SMS is unavailable until Twilio credentials and phone verification are configured.</p><button class="btn primary" id="saveNotifications" style="margin-top:12px">Save preferences</button></div></div></div><div class="card" style="margin-top:16px"><h2>Data and account</h2><button class="btn" id="exportData">Export my data</button> <button class="btn danger" id="deleteAccount">Delete account</button></div></section>
 </main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/app/app.js"></script>
-</body></html>
+</body>
+</html>
