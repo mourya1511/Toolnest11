@@ -9,14 +9,21 @@
   let otEntries = [];
   let leaveEntries = [];
   let realtime = null;
+  let initializationPromise = null;
+  let configLoadError = false;
 
   try {
     const response = await fetch("/app/supabase-config.json", { cache: "no-store" });
-    if (response.ok) config = await response.json();
-  } catch (_) {}
+    if (!response.ok) throw new Error(`Configuration request failed with status ${response.status}.`);
+    config = await response.json();
+  } catch (_) {
+    configLoadError = true;
+  }
 
   if (!config.configured || !window.supabase) {
-    $("#configMsg").textContent = "Cloud authentication is not configured. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Netlify, then redeploy.";
+    $("#configMsg").textContent = configLoadError
+      ? "Could not load cloud configuration. Check the Netlify build and try again."
+      : "Cloud authentication is not configured. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Netlify, then redeploy.";
   } else {
     supabase = window.supabase.createClient(config.url, config.publishableKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -31,6 +38,7 @@
     $("#confirmField").classList.toggle("hidden", mode !== "signup");
     $("#passwordFields").classList.toggle("hidden", mode === "forgot");
     $("#password").required = mode !== "forgot";
+    $("#password").autocomplete = mode === "signup" ? "new-password" : "current-password";
     $("#authSubmit").textContent = mode === "signup" ? "Create account" : mode === "forgot" ? "Send reset link" : "Login";
   }
   document.querySelectorAll("[data-auth-tab]").forEach((button) => button.onclick = () => setAuthMode(button.dataset.authTab));
@@ -78,6 +86,7 @@
         });
         if (error) throw error;
         authMessage(data.session ? "Account created successfully." : "Account created. Check your email to verify the address.", true);
+        if (data.session) await initializeApp();
       } else if (authMode === "forgot") {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/app/?reset=1` });
@@ -89,7 +98,9 @@
         await initializeApp();
       }
     } catch (error) {
-      authMessage(formatError(error));
+      const message = formatError(error);
+      if ($("#app").classList.contains("hidden")) authMessage(message);
+      else appMessage(message);
     } finally {
       submit.disabled = false;
     }
@@ -103,19 +114,28 @@
     $("#pageTitle").textContent = button.textContent.trim();
   });
 
-  async function initializeApp() {
+  function initializeApp() {
     if (!supabase) return;
-    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-    if (sessionError || !sessionData.session) {
-      $("#app").classList.add("hidden");
-      $("#auth").classList.remove("hidden");
-      return;
+    if (!initializationPromise) {
+      initializationPromise = (async () => {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          $("#app").classList.add("hidden");
+          $("#auth").classList.remove("hidden");
+          return;
+        }
+        $("#auth").classList.add("hidden");
+        $("#app").classList.remove("hidden");
+        await registerDevice();
+        await loadCloudData();
+        await subscribeRealtime();
+        if (location.hash === "#account") $('[data-panel="account"]').click();
+      })();
     }
-    $("#auth").classList.add("hidden");
-    $("#app").classList.remove("hidden");
-    await registerDevice();
-    await loadCloudData();
-    subscribeRealtime();
+    return initializationPromise.finally(() => {
+      initializationPromise = null;
+    });
   }
 
   function deviceIdentifier() {
@@ -140,11 +160,13 @@
   }
 
   async function registerDevice() {
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData?.user) return;
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!userData?.user) throw new Error("Your session expired. Log in again.");
     const info = browserInfo();
     const identifier = deviceIdentifier();
-    const { data: existing } = await supabase.from("user_devices").select("id,last_login_at").eq("user_id", userData.user.id).eq("device_identifier", identifier).maybeSingle();
+    const { data: existing, error: lookupError } = await supabase.from("user_devices").select("id,last_login_at").eq("user_id", userData.user.id).eq("device_identifier", identifier).maybeSingle();
+    if (lookupError) throw lookupError;
     const record = {
       user_id: userData.user.id,
       device_identifier: identifier,
@@ -155,11 +177,13 @@
       last_login_at: new Date().toISOString()
     };
     if (existing) {
-      await supabase.from("user_devices").update(record).eq("id", existing.id);
+      const { error } = await supabase.from("user_devices").update(record).eq("id", existing.id);
+      if (error) throw error;
     } else {
       record.first_seen_at = new Date().toISOString();
       const { error } = await supabase.from("user_devices").insert(record);
-      if (!error) await notify("new_device_login", "New login detected on your ToolNest account.", `A new login was detected for ${info.name}. Review registered devices in Account > Devices.`);
+      if (error) throw error;
+      await notify("new_device_login", "New login detected on your ToolNest account.", `A new login was detected for ${info.name}. Review registered devices in Account > Devices.`);
     }
   }
 
@@ -179,8 +203,11 @@
     for (const result of [profileResult, employmentResult, otResult, leaveResult, devicesResult, prefsResult, activityResult]) {
       if (result.error) throw result.error;
     }
-    profile = profileResult.data || { id: userData.user.id, email: userData.user.email, full_name: "", timezone: "Asia/Kolkata", currency: "INR" };
-    employment = employmentResult.data || { monthly_salary: 0, monthly_working_days: 26, daily_working_hours: 9, overtime_multiplier: 1, paid_leave_entitlement: 0, currency: "INR", company_name: "" };
+    if (!profileResult.data || !employmentResult.data || !prefsResult.data) {
+      throw new Error("Account setup is incomplete. Apply the Supabase migrations, then sign in again.");
+    }
+    profile = profileResult.data;
+    employment = employmentResult.data;
     otEntries = otResult.data || [];
     leaveEntries = leaveResult.data || [];
     fillSettings(profile, employment);
@@ -353,7 +380,6 @@
       const entry = otEntries.find((item) => item.id === id);
       const { error } = await supabase.from("overtime_entries").delete().eq("id", id);
       if (error) return alert(formatError(error));
-      await activity("ot_deleted", `Overtime deleted for ${entry?.work_date || "an unknown date"}: ${Number(entry?.overtime_hours || 0).toFixed(2)} hours.`, id);
       await notify("ot_deleted", "Overtime entry deleted.", `Work date: ${entry?.work_date || "unknown"}\nDeleted hours: ${Number(entry?.overtime_hours || 0).toFixed(2)}`);
       await loadCloudData();
     }
@@ -378,7 +404,6 @@
       const entry = leaveEntries.find((item) => item.id === id);
       const { error } = await supabase.from("leave_entries").delete().eq("id", id);
       if (error) return alert(formatError(error));
-      await activity("leave_deleted", `Leave deleted: ${entry?.leave_type || "leave"}.`, id);
       await notify("leave_deleted", "Leave entry deleted.", `Leave type: ${entry?.leave_type || "unknown"}\nDates: ${entry?.start_date || ""} to ${entry?.end_date || ""}`);
       await loadCloudData();
     }
@@ -459,9 +484,13 @@
     if (error) alert(formatError(error)); else alert("Other sessions were signed out.");
   };
   $("#logout").onclick = async () => {
-    if (realtime) await supabase.removeChannel(realtime);
-    await supabase.auth.signOut();
-    location.reload();
+    try {
+      if (realtime) await supabase.removeChannel(realtime);
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+    } catch (error) {
+      alert(formatError(error));
+    }
   };
   $("#exportData").onclick = async () => {
     try {
@@ -502,20 +531,57 @@
     location.reload();
   };
 
-  function subscribeRealtime() {
+  async function subscribeRealtime() {
     if (!supabase || realtime) return;
-    const { data: userData } = supabase.auth.getUser();
-    realtime = supabase.channel("toolnest-account-sync")
-      .on("postgres_changes", { event: "*", schema: "public", table: "overtime_entries" }, () => loadCloudData().catch((error) => appMessage(formatError(error))))
-      .on("postgres_changes", { event: "*", schema: "public", table: "leave_entries" }, () => loadCloudData().catch((error) => appMessage(formatError(error))))
-      .on("postgres_changes", { event: "*", schema: "public", table: "employment_settings" }, () => loadCloudData().catch((error) => appMessage(formatError(error))))
-      .subscribe();
+    const { data: userData, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    if (!userData?.user) throw new Error("Your session expired. Log in again.");
+    const userId = userData.user.id;
+    const channel = supabase.channel(`toolnest-account-sync-${userId}`);
+    const subscriptions = [
+      ["profiles", "id", ["INSERT", "UPDATE"]],
+      ["employment_settings", "user_id", ["INSERT", "UPDATE"]],
+      ["overtime_entries", "user_id", ["INSERT", "UPDATE"]],
+      ["leave_entries", "user_id", ["INSERT", "UPDATE"]],
+      ["user_devices", "user_id", ["INSERT", "UPDATE"]],
+      ["notification_preferences", "user_id", ["INSERT", "UPDATE"]],
+      ["activity_history", "user_id", ["INSERT"]]
+    ];
+    for (const [table, column, events] of subscriptions) {
+      for (const event of events) {
+        channel.on("postgres_changes", {
+          event,
+          schema: "public",
+          table,
+          filter: `${column}=eq.${userId}`
+        }, () => loadCloudData().catch((loadError) => appMessage(formatError(loadError))));
+      }
+    }
+    realtime = channel.subscribe((status) => {
+      if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+        appMessage("Cloud live sync is unavailable. Refresh to retry.");
+      }
+    });
   }
 
   if (supabase) {
     supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") initializeApp().catch((error) => authMessage(formatError(error)));
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION" || event === "PASSWORD_RECOVERY") {
+        setTimeout(() => {
+          initializeApp().then(() => {
+            if (event === "PASSWORD_RECOVERY" && !$("#app").classList.contains("hidden")) {
+              $('[data-panel="account"]').click();
+              appMessage("Recovery link verified. Set your new password in Account.");
+            }
+          }).catch((error) => {
+            if ($("#app").classList.contains("hidden")) authMessage(formatError(error));
+            else appMessage(formatError(error));
+          });
+        }, 0);
+      }
       if (event === "SIGNED_OUT") {
+        if (realtime) supabase.removeChannel(realtime);
+        realtime = null;
         $("#app").classList.add("hidden");
         $("#auth").classList.remove("hidden");
       }

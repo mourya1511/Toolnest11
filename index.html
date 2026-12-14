@@ -179,7 +179,7 @@ footer{border-top:4px solid var(--r)}
 @media(max-width:860px){.goal-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.goal-strip{grid-template-columns:1fr}}
 /* Nesty guide bot */
-.nb-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:68px;height:68px;border-radius:50%;border:2px solid var(--r);background:#fff;padding:8px;cursor:pointer;box-shadow:0 12px 30px -8px rgba(227,27,53,.55);transition:transform .2s}
+.nb-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--r);background:#fff;padding:7px;cursor:pointer;box-shadow:0 12px 30px -8px rgba(227,27,53,.35);transition:transform .2s}
 .nb-fab:hover{transform:translateY(-3px) scale(1.04)}
 .nb-fab svg,.nb-av svg{width:100%;height:100%;display:block}
 .nb-hi{position:fixed;right:96px;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:40;background:#fff;border:1px solid var(--bd);border-radius:14px 14px 4px 14px;padding:9px 14px;font-weight:600;font-size:14px;box-shadow:var(--sh);animation:in .5s 1.5s both}
@@ -208,7 +208,7 @@ footer{border-top:4px solid var(--r)}
 #nbf .btn{padding:10px 16px}
 .nb-n{margin:0;padding:0 14px 12px;font-size:12px;color:var(--m);background:#fff}
 @media(max-width:520px){.nb-hi{display:none}.nb-p{right:12px;bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
-/* Nesty walks */
+/* Nesty stays still unless a visitor explicitly enables walking. */
 .nb-fab{right:auto;left:calc(100vw - 88px);transition:transform .2s}
 .nb-fab.walk svg{animation:step .36s ease-in-out infinite}
 @keyframes step{50%{transform:translateY(-4px) rotate(3deg)}}
@@ -219,12 +219,12 @@ footer{border-top:4px solid var(--r)}
 .nb-fab.walk .nb-f1{animation:ft .36s infinite}.nb-fab.walk .nb-f2{animation:ft .36s .18s infinite}
 @keyframes ft{50%{transform:translateY(-3px)}}
 .nb-hi{right:auto;left:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:min(260px,calc(100vw - 16px));cursor:pointer;display:none;animation:in .3s both}
-/* Nesty full-body walker */
-.nb-fab{width:72px;height:100px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;bottom:auto;top:calc(100vh - 118px);filter:drop-shadow(0 8px 8px rgba(80,10,20,.28))}
-.nb-fab:hover{transform:none}
-.nb-fab.walk svg{animation:none}
-.nb-hi{bottom:auto}
-.nb-p{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+/* The guide opens on demand and never roams over page content. */
+.nb-fab{left:auto;right:18px;width:52px;height:52px;padding:7px;border:2px solid var(--r);border-radius:50%;background:#fff;box-shadow:0 12px 30px -8px rgba(227,27,53,.35);bottom:calc(18px + env(safe-area-inset-bottom,0px));top:auto;filter:none}
+.nb-fab:hover{transform:translateY(-2px)}
+.nb-fab svg{animation:none!important}
+.nb-hi{display:none!important}
+.nb-p{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 .lg,.ar{transform-box:fill-box;transform-origin:50% 0}
 @keyframes swing{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
 @keyframes bobw{to{transform:translateY(-2.5px)}}
@@ -235,26 +235,155 @@ footer{border-top:4px solid var(--r)}
 .nb-fab.walk .bd{animation:bobw .25s ease-in-out infinite alternate}
 .nb-fab.run .lg1,.nb-fab.run .lg2,.nb-fab.run .ar1,.nb-fab.run .ar2{animation-duration:.22s}
 .nb-fab.run .bd{animation-duration:.11s}
-@media(prefers-reduced-motion:reduce){.nb-fab.nb-on.walk .lg1,.nb-fab.nb-on.walk .ar2{animation:swing .5s ease-in-out infinite alternate!important}.nb-fab.nb-on.walk .lg2,.nb-fab.nb-on.walk .ar1{animation:swing .5s ease-in-out infinite alternate-reverse!important}}
+@media(prefers-reduced-motion:reduce){.nb-fab.nb-on.walk .lg1,.nb-fab.nb-on.walk .ar2,.nb-fab.nb-on.walk .lg2,.nb-fab.nb-on.walk .ar1{animation:none!important}}
 @media(max-width:860px){
-.links,.nav>.btn{display:none}.ib{display:grid}
+.links,.nav>.btn:not(.ib){display:none}.ib{display:grid}
 #menu.open{display:flex;flex-direction:column;padding:8px 20px 16px;border-top:1px solid var(--bd)}
 #menu a{padding:12px;border-radius:10px;text-decoration:none}#menu a:hover{background:var(--ws)}
 .hgrid,.about,.fg{grid-template-columns:1fr}.tile:nth-child(2){margin-left:0}
 .hero{padding-top:110px}.splash{opacity:.55;width:110vw}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Shared mobile-first layout refinements */
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+.wrap{width:min(1160px,calc(100% - 32px))}
+header{z-index:60}
+.nav{min-height:66px}
+#menu{display:flex;align-items:center;gap:4px}
+.menu-close{display:none}
+.menu-nesty{display:none}
+.mobile-dock{display:none}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(max-width:860px){
+  header .nav{height:64px;min-height:64px;gap:10px}
+  .nav>.btn:not(.ib){display:none}
+  .ib{display:grid;flex:none;width:44px;height:44px}
+  #menu{display:none;position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 0 0;z-index:61;overflow-y:auto;overscroll-behavior:contain;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 18px 34px rgba(23,23,23,.16)}
+  #menu.open{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  #menu a{display:flex;align-items:center;min-height:48px;padding:12px 14px;border:1px solid rgba(23,23,23,.08);border-radius:12px;text-decoration:none;font-weight:700}
+  #menu a:hover,#menu a:focus-visible{background:var(--ws);color:var(--r)}
+  #menu .menu-close{display:flex;justify-content:flex-end;align-items:center;min-height:48px;margin-bottom:8px;border:0;background:none;color:var(--m);font:700 14px Figtree,system-ui,sans-serif}
+  #menu .menu-nesty{display:flex;align-items:center;min-height:48px;padding:12px 14px;border:1px solid rgba(23,23,23,.08);border-radius:12px;background:#fff;color:var(--r);font:700 15px Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
+  #menu .menu-nesty:hover,#menu .menu-nesty:focus-visible{background:var(--ws)}
+  .nb-fab{display:none}
+  .hgrid,.about,.fg{grid-template-columns:1fr}
+  .tile:nth-child(2){margin-left:0}
+  .splash{opacity:.08;width:100vw}
+}
+body.menu-open{overflow:hidden}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:94px 0 38px}
+  .hero .hgrid{display:block}
+  .hero .hgrid>div:first-child{text-align:left}
+  .hero .eyebrow{max-width:100%;font-size:11px;letter-spacing:.08em}
+  .hero h1{max-width:100%;margin:15px 0 12px;font-size:clamp(32px,10.2vw,46px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+  .lead{max-width:34ch;font-size:16px;line-height:1.5}
+  .splash,.stroke,.parts{display:none}
+  .sbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:18px 0 14px;padding:6px}
+  .sbar input{width:100%;font-size:16px;padding:10px 6px}
+  .sbar .btn{min-height:44px;padding:10px 14px;white-space:nowrap}
+  .ctas{display:grid;grid-template-columns:1fr;gap:9px}
+  .ctas .btn{width:100%;min-height:46px}
+  .trust{gap:15px 20px;margin-top:22px;padding-top:16px}
+  .trust b{font-size:23px}
+  .trust span{font-size:12px}
+  .tiles{display:none}
+  section{padding:46px 0}
+  .sh{margin-bottom:20px}
+  .sh h2{font-size:clamp(28px,8vw,36px);line-height:1.12;text-wrap:balance}
+  .sh p{font-size:15px;line-height:1.5}
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .card{min-width:0;padding:17px;border-radius:17px}
+  .card .ct{min-width:0;align-items:flex-start}
+  .card .ct>div:last-child{min-width:0}
+  .card h3{overflow-wrap:anywhere}
+  .card .row{align-items:stretch}
+  .card .row .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  .card .row .go{flex:1 1 100%}
+  .card .row .btn:not(.go){flex:1 1 auto}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cc{min-width:0;padding:15px;border-radius:16px;overflow-wrap:anywhere}
+  .cc b{font-size:16px}
+  .goal-strip{grid-template-columns:1fr}
+  .goal{min-height:46px;padding:11px 16px}
+  .filters .fr{align-items:stretch}
+  .filters>.fr:first-child{display:grid;grid-template-columns:1fr 1fr}
+  .filters>.fr:first-child>.tin{grid-column:1/-1;width:100%;min-width:0}
+  .filters>.fr:first-child>label{min-width:0}
+  .filters>.fr:first-child select{width:100%;min-width:0}
+  .filters>.fr:first-child>#reset{min-height:44px}
+  .filters>.fr[role=group]{align-items:center;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;padding:4px 1px 9px}
+  .filters>.fr[role=group]>.lb{flex:none}
+  .filters #cchips,.filters #pchips{flex-wrap:nowrap}
+  .chip{flex:none;min-height:42px}
+  #utility-filters{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-inline:contain;padding:4px 1px 9px}
+  #utility-filters .chip{flex:none}
+  .compare-picker{align-items:stretch}
+  .compare-picker .btn{flex:1 1 44%;min-height:44px}
+  .compare-wrap{max-width:100%;overscroll-behavior-inline:contain}
+  .verified-grid{grid-template-columns:1fr}
+  .about{gap:12px}
+  .fg{grid-template-columns:1fr;gap:20px}
+  footer{padding:38px 0 28px}
+  .legal{padding:100px 0 40px}
+  .legal h1{font-size:clamp(32px,9vw,44px);line-height:1.08;overflow-wrap:anywhere}
+  dialog{width:calc(100% - 20px);max-width:560px;max-height:calc(100dvh - 24px);padding:20px 16px;border-radius:18px;overflow:auto;overscroll-behavior:contain}
+  dialog.wide{width:calc(100% - 20px);max-width:720px}
+  dialog .row{align-items:stretch}
+  dialog .row>*{min-width:0;max-width:100%}
+  dialog .row .btn,.chip{min-height:42px}
+  dialog input,dialog select,dialog textarea{max-width:100%;min-width:0}
+  .ta{min-height:170px;width:100%;resize:vertical}
+  #ut{min-width:0;overflow-wrap:anywhere}
+  #ut .row{align-items:stretch}
+  #ut .row>*{min-width:0;max-width:100%}
+  #ut input[type=file]{width:100%;font-size:14px}
+  #ut label{max-width:100%;overflow-wrap:anywhere}
+  #ut .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nb-fab{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;padding:6px}
+  .nb-p{right:10px;bottom:calc(130px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 20px));height:min(580px,calc(100dvh - 150px))}
+  .mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));inset:auto 0 0;z-index:55;min-height:62px;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(23,23,23,.08);backdrop-filter:blur(12px)}
+  .mobile-dock a{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;color:var(--m);font-size:11px;font-weight:700;line-height:1.1;text-decoration:none}
+  .mobile-dock a svg{width:19px;height:19px;flex:none}
+  .mobile-dock a[aria-current=page]{background:var(--ws);color:var(--r)}
+  #site{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  #legal{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .legal-open #nbb,.legal-open #nbp{display:none!important}
+  .legal-open .mobile-dock{display:none}
+  body{padding-bottom:0}
+  .compare-table{min-width:650px}
+}
+@media(min-width:601px) and (max-width:860px){
+  .hero{padding:104px 0 56px}
+  .hero .hgrid{grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);gap:18px}
+  .hero h1{font-size:clamp(44px,7vw,64px);max-width:12ch}
+  section{padding:58px 0}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:861px){
+  .hero{padding-top:120px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 32px)}
+  .cats{grid-template-columns:1fr 1fr}
+  .mobile-dock{padding-left:4px;padding-right:4px}
+  .mobile-dock a{font-size:10px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap nav">
   <a class="logo" href="#home"><span class="drop" aria-hidden="true"></span>ToolNest AI</a>
-  <nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#explore">Explore Tools</a><a href="#compare">Compare</a><a href="#utilities">Browser Tools</a><a href="/app">OT &amp; Leave Tracker</a><a href="#about">About</a></nav>
-  <a class="btn pri" href="/app">OT &amp; Leave Tracker</a>
-  <button class="btn ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="links" id="menu" aria-label="Main navigation" aria-hidden="true">
+   <button class="menu-close" id="menu-close" type="button" aria-label="Close navigation">Close <span aria-hidden="true">×</span></button>
+   <a href="#home">Home</a><a href="#explore">Explore AI Tools</a><a href="#utilities">Browser Tools</a><a href="/app">OT &amp; Leave Tracker</a><a href="#about">About</a><a href="#contact">Contact</a><a href="/app/#account">Account / Login</a><button class="menu-nesty" id="menu-nesty" type="button">Ask Nesty</button>
+  </nav>
+  <button class="btn ib" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
- <nav id="menu" aria-label="Mobile"><a href="#home">Home</a><a href="#explore">Explore Tools</a><a href="#compare">Compare</a><a href="#utilities">Browser Tools</a><a href="/app">OT &amp; Leave Tracker</a><a href="#about">About</a></nav>
 </header>
 
 <div id="site">
@@ -334,7 +463,7 @@ footer{border-top:4px solid var(--r)}
 </div></section>
 
 <section id="utilities"><div class="wrap">
- <div class="sh"><h2>Free browser tools</h2><p>Sixteen built-in utilities run in your browser; one separate external discovery tool opens on a third-party website. Built-in text and files are processed locally rather than uploaded by ToolNest.</p></div>
+ <div class="sh"><h2>Free browser tools</h2><p>Seventeen built-in utilities run in your browser; one separate external discovery tool opens on a third-party website. Built-in text and files are processed locally rather than uploaded by ToolNest.</p></div>
  <div class="fr" id="utility-filters" role="group" aria-label="Browser tool categories" style="margin-bottom:18px"></div>
  <div class="grid" id="ugrid"></div>
 </div></section>
@@ -350,15 +479,21 @@ footer{border-top:4px solid var(--r)}
  <div class="fg">
   <div><h3>Created by MouryaGowdaS</h3><p>Email: <a href="mailto:mouryagowdas11@gmail.com">mouryagowdas11@gmail.com</a><br>Phone: <a href="tel:+917676862531">+91 7676862531</a></p></div>
   <div><h3>ToolNest AI</h3><ul><li><a href="#about">About ToolNest AI</a></li><li><a href="#contact">Contact</a></li><li><a href="#explore">Explore tools</a></li></ul></div>
-  <div><h3>Legal</h3><ul><li><a href="#home" data-l="privacy">Privacy Policy</a></li><li><a href="#home" data-l="terms">Terms of Use</a></li></ul></div>
+  <div><h3>Legal</h3><ul><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms of Use</a></li></ul></div>
  </div>
  <div class="fine">© 2026 ToolNest AI by MouryaGowdaS. All product names and trademarks belong to their respective owners.</div>
 </div></footer>
 </div>
 
 <div id="legal" hidden><div class="wrap legal" id="lbody"></div></div>
+<nav class="mobile-dock" aria-label="Quick navigation">
+ <a href="#home" data-dock="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+ <a href="#explore" data-dock="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Explore</span></a>
+ <a href="/app" data-dock="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>OT Tracker</span></a>
+ <a href="/app/#account" data-dock="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span></a>
+</nav>
 
-<button class="nb-fab" id="nbb" aria-label="Open Nesty, the tool-finder guide" aria-expanded="false" aria-controls="nbp"></button>
+<button class="nb-fab" id="nbb" type="button" aria-label="Open Nesty, the tool-finder guide" aria-expanded="false" aria-controls="nbp"></button>
 <div class="nb-hi" id="nbh">Need help picking a tool?</div>
 <section class="nb-p" id="nbp" role="dialog" aria-label="Nesty, tool-finder guide">
  <div class="nb-h"><div class="nb-av" id="nba"></div><div><b>Nesty</b><small>ToolNest tool finder</small></div><button class="btn" id="nbx" aria-label="Close chat">✕</button></div>
@@ -370,10 +505,6 @@ footer{border-top:4px solid var(--r)}
 
 <dialog id="dlg" aria-labelledby="dt"><button class="btn ib x" id="dx" aria-label="Close">✕</button><div id="mb"></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -568,12 +699,48 @@ $("#clear-workspace").onclick=function(){
 renderComparison();
 // Mobile menu
 var bg=$("#burger"),mn=$("#menu");
-function menu(o){mn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")}
-bg.onclick=function(){menu(!mn.classList.contains("open"))};
-mn.addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")menu(false)});
+var menuClose=$("#menu-close");
+function menu(o,restoreFocus){
+ mn.classList.toggle("open",o);
+ document.body.classList.toggle("menu-open",o);
+ mn.setAttribute("aria-hidden",String(!o&&innerWidth<=860));
+ bg.setAttribute("aria-expanded",String(o));
+ bg.setAttribute("aria-label",o?"Close menu":"Open menu");
+ if(o)menuClose.focus();
+ else if(restoreFocus)bg.focus();
+}
+mn.setAttribute("aria-hidden",String(innerWidth<=860));
+bg.onclick=function(){menu(!mn.classList.contains("open"),true)};
+menuClose.onclick=function(){menu(false,true)};
+mn.addEventListener("click",function(e){if(e.target.closest("a"))menu(false,true)});
 document.addEventListener("keydown",function(e){
- if((e.ctrlKey||e.metaKey)&&e.key.toLower&&e.key.toLowerCase()==="k"){e.preventDefault();$("#explore").scrollIntoView({behavior:"smooth"});$("#q").focus()}
+ if(e.key==="Escape"&&mn.classList.contains("open")){menu(false,true);return}
+ if(e.key!=="Tab"||!mn.classList.contains("open"))return;
+ var focusable=mn.querySelectorAll("a[href],button:not([disabled])");
+ var first=focusable[0],last=focusable[focusable.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+window.addEventListener("resize",function(){if(innerWidth>860)menu(false)});
+document.querySelectorAll("[data-dock]").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.querySelectorAll("[data-dock]").forEach(function(item){item.removeAttribute("aria-current")});
+  link.setAttribute("aria-current","page");
+ });
+});
+function updateDock(){
+ if(innerWidth>600||document.body.classList.contains("legal-open"))return;
+ var current=window.scrollY<$("#home").offsetHeight-80?"home":"explore";
+ document.querySelectorAll("[data-dock]").forEach(function(link){
+  if(link.dataset.dock===current)link.setAttribute("aria-current","page");
+  else link.removeAttribute("aria-current");
+ });
+}
+window.addEventListener("scroll",updateDock,{passive:true});
+window.addEventListener("resize",updateDock);
+updateDock();
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#explore").scrollIntoView({behavior:"smooth"});$("#q").focus()}
 });
 // Particles
 if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
@@ -739,12 +906,42 @@ UT.pdf2word=function(r){
   return await dl(files[0].name.replace(/\.pdf$/i,"")+".docx",blob);
  });
 };
-document.addEventListener("click",function(e){
+var libraryUrls={
+ PDFLib:"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
+ pdfjsLib:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+ JSZip:"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+ qrcode:"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"
+},libraryLoads={};
+var utilityLibraries={
+ img2pdf:["PDFLib"],merge:["PDFLib"],pdf2word:["pdfjsLib","JSZip"],split:["PDFLib"],
+ imgconv:["JSZip"],qr:["qrcode"],txt2pdf:["PDFLib"]
+};
+function loadLibrary(name){
+ if(window[name])return Promise.resolve();
+ if(libraryLoads[name])return libraryLoads[name];
+ libraryLoads[name]=new Promise(function(resolve,reject){
+  var script=document.createElement("script");
+  script.src=libraryUrls[name];script.async=true;
+  script.onload=function(){if(window[name])resolve();else reject(new Error("The "+name+" library did not initialize."))};
+  script.onerror=function(){delete libraryLoads[name];reject(new Error("Could not load the "+name+" library. Check your connection and try opening the tool again."))};
+  document.head.appendChild(script);
+ });
+ return libraryLoads[name];
+}
+document.addEventListener("click",async function(e){
  var b=e.target.closest("[data-u]");if(!b)return;
  var u=UI.filter(function(x){return x[0]===b.dataset.u})[0];
+ if(!u)return;
  dlg.classList.add("wide");
  open('<h2 id="dt" style="font-size:26px;margin:0 0 6px">'+u[1]+'</h2><p class="note">Runs in your browser. Nothing you enter or choose is uploaded.</p><div id="ut"></div>');
- UT[u[0]]($("#ut"));
+ var target=$("#ut"),dependencies=utilityLibraries[u[0]]||[];
+ if(dependencies.length)target.innerHTML='<p class="note" role="status">Loading this tool’s file-processing library…</p>';
+ try{
+  await Promise.all(dependencies.map(loadLibrary));
+  if(target.isConnected)UT[u[0]](target);
+ }catch(error){
+  if(target.isConnected)target.innerHTML='<p class="er" role="alert">'+esc(error.message)+'</p>';
+ }
 });
 dlg.addEventListener("close",function(){dlg.classList.remove("wide")});
 var need=function(k,m){if(!window[k])throw new Error(m||"A required library didn’t load. Check your connection and reload")};
@@ -858,15 +1055,6 @@ UT.ts=function(r){
  t1.oninput=a;t2.oninput=b;
  r.querySelector("#nw").onclick=function(){var n=new Date();t1.value=Math.floor(n.getTime()/1000);var p=function(x){return String(x).padStart(2,"0")};t2.value=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())+"T"+p(n.getHours())+":"+p(n.getMinutes());a();b()};
 };
-// Open the first browser utility when a visitor first loads the site.
-setTimeout(function(){
- var h=location.hash.slice(1);
- if(h==="privacy"||h==="terms"||h==="explore"||h==="compare"||h==="about"||h==="categories")return;
- dlg.classList.add("wide");
- open('<h2 id="dt" style="font-size:26px;margin:0 0 6px">Case Converter</h2><p class="note">Runs in your browser. Nothing you enter or choose is uploaded.</p><div id="ut"></div>');
- UT.case($("#ut"));
- $("#utilities").scrollIntoView({block:"start"});
-},600);
 // Nesty: rule-based guide bot (no AI model, no network)
 var BOT='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14V9" stroke="#E31B35" stroke-width="3" stroke-linecap="round"/><circle class="nb-ant" cx="32" cy="6" r="4.500" fill="#FF304F"/><rect x="3" y="26" width="7" height="13" rx="3.500" fill="#FF304F"/><rect x="54" y="26" width="7" height="13" rx="3.500" fill="#FF304F"/><rect x="8" y="14" width="48" height="40" rx="17" fill="#E31B35"/><rect x="13" y="20" width="38" height="28" rx="12" fill="#fff"/><ellipse class="nb-eye" cx="24" cy="32" rx="3.500" ry="4.500" fill="#171717"/><ellipse class="nb-eye" cx="40" cy="32" rx="3.500" ry="4.500" fill="#171717"/><circle cx="19" cy="40" r="3" fill="#FFB3BD"/><circle cx="45" cy="40" r="3" fill="#FFB3BD"/><path d="M27 40q5 5 10 0" stroke="#E31B35" stroke-width="2.500" stroke-linecap="round" fill="none"/><rect class="nb-f nb-f1" x="17" y="55" width="12" height="7" rx="3.500" fill="#FF304F"/><rect class="nb-f nb-f2" x="35" y="55" width="12" height="7" rx="3.500" fill="#FF304F"/></svg>';
 $("#nba").innerHTML=BOT;
@@ -912,11 +1100,13 @@ function nbSend(raw){
  (r.cats||[]).slice(0,1).forEach(function(c){h+='<button class="btn" data-go="'+c+'">See all '+CM[c].n+'</button>'});
  setTimeout(function(){nbAdd("b",h)},300);
 }
-function nbOpen(o){
- nbp.classList.toggle("open",o);nbb.setAttribute("aria-expanded",o);if(o)nbHome();$("#nbh").style.display="none";
- if(o){if(!nbStarted){nbStarted=true;nbAdd("b","<p>Hi, I’m Nesty, your tool-finder guide. What would you like to do today?</p><p>I match what you type against this directory. I’m not a generative AI, so I won’t write or answer questions for you. I can also share AI facts, jokes and a quick quiz.</p>")}nbi.focus()}else nbb.focus();
+var nbLauncher=null;
+function nbOpen(o,launcher){
+ nbp.classList.toggle("open",o);nbb.setAttribute("aria-expanded",o);
+ if(o){nbLauncher=launcher||document.activeElement;if(!nbStarted){nbStarted=true;nbAdd("b","<p>Hi, I’m Nesty, your tool-finder guide. What would you like to do today?</p><p>I match what you type against this directory. I’m not a generative AI, so I won’t write or answer questions for you. I can also share AI facts, jokes and a quick quiz.</p>")}nbi.focus()}else if(nbLauncher&&nbLauncher.isConnected){nbLauncher.focus();nbLauncher=null}
 }
 nbb.onclick=function(){nbOpen(!nbp.classList.contains("open"))};
+$("#menu-nesty").onclick=function(){menu(false,false);nbOpen(true,bg)};
 $("#nbx").onclick=function(){nbOpen(false)};
 $("#nbf").addEventListener("submit",function(e){e.preventDefault();nbSend(nbi.value);nbi.value=""});
 $("#nbq").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(b)nbSend(b.dataset.q)});
@@ -928,10 +1118,9 @@ var JOKES=["Why do programmers prefer dark mode? Because light attracts bugs.","
 var QZ=[{q:"In which year did IBM’s Deep Blue beat world chess champion Garry Kasparov in a match?",o:["1985","1997","2005"],a:1,e:"Deep Blue won the 1997 rematch."},{q:"Who proposed the “imitation game”, later called the Turing test, in 1950?",o:["Ada Lovelace","Claude Shannon","Alan Turing"],a:2,e:"Alan Turing described it in his 1950 paper."},{q:"The term “artificial intelligence” was introduced for a 1956 workshop at which place?",o:["Dartmouth College","Stanford University","Bletchley Park"],a:0,e:"The Dartmouth summer workshop of 1956."},{q:"Which board game did DeepMind’s AlphaGo master to beat Lee Sedol in 2016?",o:["Chess","Go","Checkers"],a:1,e:"AlphaGo won 4–1 at Go."}];
 var nbQi=0,nbScore=0,nbx=Math.max(18,innerWidth-88),nbT=null,nbAsk=null,lastSay=0,nbBub=$("#nbh"),nbRM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function nbPick(a){return a[Math.floor(Math.random()*a.length)]}
-function nbDance(){if(!nbMoveOn)return;nbb.classList.remove("dance");void nbb.offsetWidth;nbb.classList.add("dance");setTimeout(function(){nbb.classList.remove("dance")},1500)}
 function nbQuiz(start){
  if(start){nbQi=0;nbScore=0}
- if(nbQi>=QZ.length){nbAdd("b","<p><b>Quiz finished: "+nbScore+" out of "+QZ.length+".</b></p><p>"+(nbScore===QZ.length?"Perfect score!":nbScore>=2?"Nicely done!":"Good try, you can play again anytime.")+"</p><button class=\"btn pri\" data-q=\"quiz me\">Play again</button>");if(nbScore===QZ.length)nbDance();return}
+ if(nbQi>=QZ.length){nbAdd("b","<p><b>Quiz finished: "+nbScore+" out of "+QZ.length+".</b></p><p>"+(nbScore===QZ.length?"Perfect score!":nbScore>=2?"Nicely done!":"Good try, you can play again anytime.")+"</p><button class=\"btn pri\" data-q=\"quiz me\">Play again</button>");return}
  var z=QZ[nbQi];
  nbAdd("b","<p><b>Question "+(nbQi+1)+" of "+QZ.length+"</b></p><p>"+z.q+"</p>"+z.o.map(function(o,j){return '<button class="btn" data-qa="'+nbQi+"-"+j+'">'+o+'</button>'}).join(""));
 }
@@ -939,93 +1128,10 @@ nbm.addEventListener("click",function(e){
  var q=e.target.closest("[data-q]");if(q){nbSend(q.dataset.q);return}
  var b=e.target.closest("[data-qa]");if(!b)return;
  var p=b.dataset.qa.split("-"),i=+p[0],j=+p[1];if(i!==nbQi)return;
- var z=QZ[i],ok=j===z.a;nbQi=i+1;if(ok){nbScore++;nbDance()}
+ var z=QZ[i],ok=j===z.a;nbQi=i+1;if(ok)nbScore++;
  nbAdd("u","<p>"+esc(z.o[j])+"</p>");
  setTimeout(function(){nbAdd("b","<p>"+(ok?"Correct! ":"Not quite. The answer is "+esc(z.o[z.a])+". ")+z.e+"</p>");setTimeout(function(){nbQuiz(false)},500)},300);
 });
-nbBub.setAttribute("role","button");nbBub.setAttribute("tabindex","0");
-function nbBubGo(){var a=nbAsk;nbBub.style.display="none";if(a==="walk"){nbRM=false;nbb.classList.add("nb-on");nbWalk();return}nbOpen(true);if(a==="quiz")nbQuiz(true);else if(a)nbAdd("b","<p>"+a+"</p>")}
-nbBub.onclick=nbBubGo;nbBub.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();nbBubGo()}};
-var SL={picks:"These Editor’s Picks are hand-chosen, not a ranking.",categories:"Tap a category to filter the whole directory.",find:"Not sure where to start? Pick a goal.",explore:"Try the pricing filter, or tap the heart to save a tool.",utilities:"These free tools run right in your browser.",about:"ToolNest is an independent directory. Every tool links to its official site.",contact:"Created by MouryaGowdaS. Say hello by email!"},seen={};
-if("IntersectionObserver" in window){
- var so=new IntersectionObserver(function(en){en.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!seen[id]&&Date.now()-lastSay>9000&&!nbb.classList.contains("walk")){seen[id]=1;so.unobserve(x.target);nbSpeak(SL[id],"Anything I can help you find?")}})},{threshold:.45});
- Object.keys(SL).forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
-}
-// Nesty: full-body walker with legs, roaming and dodging
-var BOTW='<svg viewBox="0 0 72 100" aria-hidden="true"><g class="lg lg1"><rect x="26" y="72" width="9" height="17" rx="4" fill="#171717"/><rect x="22" y="86" width="16" height="9" rx="4.5" fill="#E31B35"/></g><g class="lg lg2"><rect x="37" y="72" width="9" height="17" rx="4" fill="#171717"/><rect x="34" y="86" width="16" height="9" rx="4.5" fill="#E31B35"/></g><g class="bd"><g class="ar ar1"><rect x="13" y="55" width="8" height="19" rx="4" fill="#FF304F"/></g><g class="ar ar2"><rect x="51" y="55" width="8" height="19" rx="4" fill="#FF304F"/></g><rect x="22" y="51" width="28" height="26" rx="10" fill="#E31B35"/><circle cx="36" cy="64" r="4" fill="#fff"/><path d="M36 14V8" stroke="#E31B35" stroke-width="3" stroke-linecap="round"/><circle class="nb-ant" cx="36" cy="6" r="4.5" fill="#FF304F"/><rect x="4" y="26" width="7" height="13" rx="3.5" fill="#FF304F"/><rect x="61" y="26" width="7" height="13" rx="3.5" fill="#FF304F"/><rect x="10" y="14" width="52" height="40" rx="17" fill="#E31B35"/><rect x="15" y="20" width="42" height="28" rx="12" fill="#fff"/><ellipse class="nb-eye" cx="28" cy="32" rx="3.5" ry="4.5" fill="#171717"/><ellipse class="nb-eye" cx="44" cy="32" rx="3.5" ry="4.5" fill="#171717"/><circle cx="22" cy="40" r="3" fill="#FFB3BD"/><circle cx="50" cy="40" r="3" fill="#FFB3BD"/><path d="M31 40q5 5 10 0" stroke="#E31B35" stroke-width="2.5" stroke-linecap="round" fill="none"/></g></svg>';
-nbb.innerHTML=BOTW;
-var nbMoveOn=false,BW=72,BH=100,MINY=76,nby=Math.max(MINY,innerHeight-BH-18),nbRaf=0,nbTm=0,nbTired=false,nbDodges=0,nbFleeAt=0,DODGE=["Too slow!","Nope, not today!","Missed me!","Catch me if you can!","Hehe, over here!","You’ll need faster fingers!"];
-function nbMaxX(){return Math.max(8,innerWidth-BW-8)}
-function nbMaxY(){return Math.max(MINY+10,innerHeight-BH-8)}
-function nbPlace(){nbb.style.left=nbx+"px";nbb.style.top=nby+"px"}
-function nbMove(tx,ty,speed,done){
- cancelAnimationFrame(nbRaf);
- var fx=nbx,fy=nby,d=Math.hypot(tx-fx,ty-fy),dur=Math.max(300,d/speed*1000),t0=null;
- nbb.classList.toggle("flip",tx<fx);nbb.classList.add("walk");nbb.classList.toggle("run",speed>200);
- function step(ts){
-  if(t0===null)t0=ts;
-  var p=Math.min((ts-t0)/dur,1);
-  nbx=fx+(tx-fx)*p;nby=fy+(ty-fy)*p;nbPlace();if(nbBub.style.display==="block")nbBubPos();
-  if(p<1)nbRaf=requestAnimationFrame(step);
-  else{nbb.classList.remove("walk","run","flip");if(done)done()}
- }
- nbRaf=requestAnimationFrame(step);
-}
-function nbHome(){nbBub.style.display="none";var hx=Math.max(8,innerWidth-BW-18),hy=Math.max(MINY,innerHeight-BH-18);if(Math.hypot(hx-nbx,hy-nby)<2){nbSched();return}nbMove(hx,hy,260,nbSched)}
-function nbBubPos(){var w=nbBub.offsetWidth,hh=nbBub.offsetHeight,top=nby-hh-10;if(top<MINY)top=nby+BH+6;nbBub.style.left=Math.min(Math.max(8,nbx+BW/2-w/2),Math.max(8,innerWidth-w-8))+"px";nbBub.style.top=top+"px"}
-function nbSpeak(t,ask){
- if(nbp.classList.contains("open"))return;
- nbAsk=ask||null;nbBub.textContent=t;nbBub.style.display="block";nbBub.style.animation="none";void nbBub.offsetWidth;nbBub.style.animation="";
- nbBubPos();
- clearTimeout(nbT);nbT=setTimeout(function(){nbBub.style.display="none"},7000);lastSay=Date.now();
-}
-function nbLine(){
- var k=Math.floor(Math.random()*(nbMoveOn?6:4));
- if(k===0)return["What are you working on today?","What are you working on today? Tell me, and I’ll suggest tools from the directory."];
- if(k===1)return["Want a quick AI quiz? Tap me!","quiz"];
- if(k===2)return["Did you know? "+nbPick(FACTS),"Want another? Type “fact”, “joke” or “quiz”."];
- if(k===3)return[nbPick(JOKES),"Want more? Type “joke”, “fact” or “quiz”."];
- if(k===4)return[nbPick(["Left foot, right foot… I think I’ve got it!","My legs are tired. Just kidding, they’re vector graphics.","I walk about 110 pixels a second. Don’t tell the treadmill."]),"Need a hand finding an AI tool?"];
- return["Psst… try catching me with your mouse. I dare you.","Ha! You’d have to be quick. Anything I can help you find?"];
-}
-function nbSched(){clearTimeout(nbTm);if(!nbMoveOn)return;nbTm=setTimeout(nbWalk,150+Math.random()*350)}
-function nbWalk(){
- if(!nbMoveOn)return;
- if(nbp.classList.contains("open")||document.hidden||nbTired)return nbSched();
- nbBub.style.display="none";
- nbMove(8+Math.random()*(nbMaxX()-8),MINY+Math.random()*(nbMaxY()-MINY),110,function(){
-  if(Math.random()<.2)nbDance();
-  if(Math.random()<.75){var l=nbLine();nbSpeak(l[0],l[1])}
-  nbSched();
- });
-}
-function nbFlee(px,py){
- nbFleeAt=Date.now();nbDodges++;nbBub.style.display="none";
- if(nbDodges>=5){
-  nbTired=true;nbSpeak("Okay, okay, you got me! Click me and we can chat.","Fine, you win. How can I help?");nbWalk();setTimeout(function(){nbTired=false;nbDodges=0},9000);return;
- }
- var best=null,bd=-1;
- for(var i=0;i<10;i++){var x=8+Math.random()*(nbMaxX()-8),y=MINY+Math.random()*(nbMaxY()-MINY),d=Math.hypot(x-px,y-py);if(d>bd){bd=d;best=[x,y]}}
- nbMove(best[0],best[1],380,function(){nbSpeak(nbPick(DODGE),"You were fast! How can I help?");nbSched()});
-}
-document.addEventListener("pointermove",function(e){
- if(!nbMoveOn||e.pointerType!=="mouse"||nbRM||nbTired||nbp.classList.contains("open")||document.activeElement===nbb||Date.now()-nbFleeAt<700)return;
- if(Math.hypot(e.clientX-(nbx+BW/2),e.clientY-(nby+BH/2))<110)nbFlee(e.clientX,e.clientY);
-});
-nbb.addEventListener("click",function(){
- if(nbp.classList.contains("open")&&nbDodges>0){nbAdd("b","<p>You caught me! Nice reflexes.</p>");nbDodges=0}
-});
-nbPlace();
-setTimeout(function(){nbSpeak("Hi, I’m Nesty! Tap me and I’ll help you find an AI tool.","Hi! What are you looking to do today?")},1800);
-if(!nbRM)setTimeout(nbWalk,3500);
-window.addEventListener("resize",function(){if(nbMoveOn){nbx=Math.min(nbx,nbMaxX());nby=Math.min(nby,nbMaxY())}else{nbx=Math.max(8,innerWidth-BW-18);nby=Math.max(MINY,innerHeight-BH-18)}nbPlace()});
-setInterval(function(){if(!nbMoveOn&&!document.hidden&&!nbp.classList.contains("open")&&Date.now()-lastSay>25000){var l=nbLine();nbSpeak(l[0],l[1])}},8000);
-var nbw=document.createElement("button");nbw.type="button";nbw.className="chip";nbw.textContent="Let Nesty walk";$("#nbq").appendChild(nbw);
-nbw.onclick=function(){
- nbMoveOn=!nbMoveOn;nbw.textContent=nbMoveOn?"Stand still":"Let Nesty walk";
- if(nbMoveOn){nbb.classList.add("nb-on");nbWalk()}
- else{clearTimeout(nbTm);cancelAnimationFrame(nbRaf);nbb.classList.remove("walk","run","flip");nbHome()}
-};
 // Legal pages
 var LEG={
 privacy:["Privacy Policy","Last updated: 14 December 2026",
@@ -1036,15 +1142,11 @@ terms:["Terms of Use","Last updated: 14 December 2026",
 function route(){
  var h=location.hash.slice(1),L=LEG[h];
  $("#site").hidden=!!L;$("#legal").hidden=!L;
+ document.body.classList.toggle("legal-open",!!L);
+ document.title=L?L[0]+" — ToolNest AI":"ToolNest AI — Find and compare the right AI tool";
  if(L){$("#lbody").innerHTML='<h1>'+L[0]+'</h1><p class="note">'+L[1]+'</p>'+L[2]+'<p><a class="btn pri" href="#home">Back to ToolNest AI</a></p>';window.scrollTo(0,0)}
  else if(h){var el=document.getElementById(h);if(el)el.scrollIntoView()}
 }
-document.addEventListener("click",function(e){
- var a=e.target.closest("[data-l]");if(!a)return;
- e.preventDefault();var L=LEG[a.dataset.l];
- dlg.classList.add("wide");
- open('<h2 id="dt" style="font-size:26px;margin:0 0 4px">'+L[0]+'</h2><p class="note">'+L[1]+'</p>'+L[2]);
-});
 window.addEventListener("hashchange",route);
 route();
 if("serviceWorker" in navigator){
