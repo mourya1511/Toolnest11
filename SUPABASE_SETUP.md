@@ -91,7 +91,7 @@ In Supabase Authentication → URL Configuration:
 - Enable email/password sign-in and configure email confirmation according to your production policy. When confirmation is required, users must verify their address before password login; the app offers a resend link if the first message does not arrive.
 - Configure a working email provider under Supabase Authentication → SMTP Settings for signup confirmations, password recovery, and email changes. Set a verified sender/domain and test delivery; the app's notification Edge Function/Resend settings do not send Supabase Auth emails. Check spam and provider logs if a confirmation message is missing. Only disable email confirmation if that matches your account-security policy.
 
-The app implements signup, password login, logout, and recovery links. A recovery link opens an authenticated recovery session; enter the new password under Account → Change password.
+The app implements signup, password login, logout, and recovery links. Password recovery uses Supabase Auth's non-enumerating reset flow: the same response is shown whether or not an eligible account exists, and no reset email is sent for an unknown account. Actual delivery requires working Auth SMTP. A recovery link opens an authenticated recovery session; enter the new password under Account → Change password.
 
 ## Edge Functions
 

@@ -117,13 +117,13 @@
         updateResendConfirmationVisibility();
         authMessage(data.session
           ? "Account created successfully."
-          : "Account created, but email confirmation is required before login. Check your inbox and spam folder, or resend the confirmation email below.", true);
+          : "Account created, but email confirmation is required before login. Check your inbox and spam folder, or resend below. If no email arrives, the site administrator must configure Supabase Auth email delivery.", true);
         if (data.session) await initializeApp();
       } else if (authMode === "forgot") {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/app/?reset=1` });
         if (error) throw error;
-        authMessage("If an account exists for that email, a reset link has been sent.", true);
+        authMessage("If an eligible account exists for this address, Supabase will send a reset email; otherwise, no email is sent. This message does not reveal whether an account exists.", true);
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
