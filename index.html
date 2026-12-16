@@ -943,6 +943,8 @@ document.addEventListener("click",async function(e){
   if(target.isConnected)target.innerHTML='<p class="er" role="alert">'+esc(error.message)+'</p>';
  }
 });
+var defaultTool=document.querySelector('[data-u="case"]');
+if(defaultTool)defaultTool.click();
 dlg.addEventListener("close",function(){dlg.classList.remove("wide")});
 var need=function(k,m){if(!window[k])throw new Error(m||"A required library didn’t load. Check your connection and reload")};
 function pages(s,n){var out=[];s.split(",").forEach(function(t){t=t.trim();if(!t)return;var m=t.match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)throw new Error("“"+t+"” isn’t a valid page or range");var a=+m[1],b=m[2]?+m[2]:a,i;if(a<1||b<1||a>n||b>n)throw new Error("Pages must be between 1 and "+n);if(a<=b)for(i=a;i<=b;i++)out.push(i);else for(i=a;i>=b;i--)out.push(i)});if(!out.length)throw new Error("Enter at least one page");return out}

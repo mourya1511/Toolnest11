@@ -88,7 +88,8 @@ In Supabase Authentication → URL Configuration:
 - Set the production site URL to `https://toolnest11.netlify.app`.
 - Add `https://toolnest11.netlify.app/app/` to allowed redirect URLs.
 - For local testing, add the exact local `/app/` URL you use (for example `http://localhost:3000/app/`).
-- Enable email/password sign-in and configure email delivery/confirmation according to your production policy.
+- Enable email/password sign-in and configure email confirmation according to your production policy. When confirmation is required, users must verify their address before password login; the app offers a resend link if the first message does not arrive.
+- Configure a working email provider under Supabase Authentication → SMTP Settings for signup confirmations, password recovery, and email changes. Set a verified sender/domain and test delivery; the app's notification Edge Function/Resend settings do not send Supabase Auth emails. Check spam and provider logs if a confirmation message is missing. Only disable email confirmation if that matches your account-security policy.
 
 The app implements signup, password login, logout, and recovery links. A recovery link opens an authenticated recovery session; enter the new password under Account → Change password.
 

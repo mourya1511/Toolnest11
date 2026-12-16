@@ -31,6 +31,11 @@
   }
 
   let authMode = "login";
+  let confirmationPending = false;
+  const resendConfirmation = $("#resendConfirmation");
+  function updateResendConfirmationVisibility() {
+    resendConfirmation.classList.toggle("hidden", !confirmationPending || authMode === "forgot");
+  }
   function setAuthMode(mode) {
     authMode = mode;
     document.querySelectorAll("[data-auth-tab]").forEach((button) => button.classList.toggle("active", button.dataset.authTab === mode));
@@ -40,6 +45,7 @@
     $("#password").required = mode !== "forgot";
     $("#password").autocomplete = mode === "signup" ? "new-password" : "current-password";
     $("#authSubmit").textContent = mode === "signup" ? "Create account" : mode === "forgot" ? "Send reset link" : "Login";
+    if (resendConfirmation) updateResendConfirmationVisibility();
   }
   document.querySelectorAll("[data-auth-tab]").forEach((button) => button.onclick = () => setAuthMode(button.dataset.authTab));
   setAuthMode("login");
@@ -56,12 +62,34 @@
     if (/failed to fetch|network|load failed|dns/i.test(message)) return "Network or server unavailable. Check your connection and retry.";
     if (/invalid login|invalid credentials/i.test(message)) return "Incorrect email or password.";
     if (/email not confirmed/i.test(message)) return "Verify your email address before logging in.";
+    if (/confirmation email|email.*smtp|smtp.*email/i.test(message)) return "The confirmation email could not be sent. Check the Supabase project's email/SMTP settings, then retry.";
     if (/already registered|user already exists|duplicate/i.test(message)) return "An account already exists for this email.";
     if (/expired|session/i.test(message)) return "Your session expired. Log in again.";
     if (/row-level|permission|rls|policy/i.test(message)) return "Permission denied. Your account does not have access to this record.";
     if (/rate limit|too many/i.test(message)) return "Too many attempts. Wait briefly and try again.";
     return message || "The request could not be completed.";
   }
+
+  resendConfirmation.addEventListener("click", async () => {
+    if (!supabase) return authMessage("Cloud authentication is not configured.");
+    const email = $("#email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authMessage("Enter a valid email address.");
+    resendConfirmation.disabled = true;
+    authMessage("Sending confirmation email...");
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: `${location.origin}/app/` }
+      });
+      if (error) throw error;
+      authMessage("If confirmation is still pending, a new link has been sent. Check your inbox and spam folder. If it does not arrive, ask the site administrator to configure Supabase email/SMTP delivery.", true);
+    } catch (error) {
+      authMessage(formatError(error));
+    } finally {
+      resendConfirmation.disabled = false;
+    }
+  });
 
   $("#authForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -85,7 +113,11 @@
           }
         });
         if (error) throw error;
-        authMessage(data.session ? "Account created successfully." : "Account created. Check your email to verify the address.", true);
+        confirmationPending = !data.session;
+        updateResendConfirmationVisibility();
+        authMessage(data.session
+          ? "Account created successfully."
+          : "Account created, but email confirmation is required before login. Check your inbox and spam folder, or resend the confirmation email below.", true);
         if (data.session) await initializeApp();
       } else if (authMode === "forgot") {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
@@ -95,9 +127,15 @@
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        confirmationPending = false;
+        updateResendConfirmationVisibility();
         await initializeApp();
       }
     } catch (error) {
+      if (/email not confirmed/i.test(String(error?.message || error || ""))) {
+        confirmationPending = true;
+        updateResendConfirmationVisibility();
+      }
       const message = formatError(error);
       if ($("#app").classList.contains("hidden")) authMessage(message);
       else appMessage(message);
